@@ -1,0 +1,57 @@
+paper_claim	paper_lines	lean_declaration	scope_class	scope_notes
+Standing setup: the chi-squared quantile F^{-1}_{chi2_d}(p) > 0 exists and is unique for p in (0,1)	131	ChromatinGCI.chiSq_quantile_existsUnique	PROVED	
+Theorem 1(1), unique equilibrium twin J* in V	142-144	ChromatinGCI.thm1_1_unique_twin	PROVED	Proof route differs from the printed one: conditioning on half-spaces gives finite-entropy laws on both sides of P in every tangent direction; relative entropy gives affine lower bounds; compactness, stationarity and entropy separation give existence and uniqueness. Includes V = {0}.
+Theorem 1(2), Csiszar Pythagorean identity	145-148	ChromatinGCI.thm1_2_pythagoras	PROVED	Holds for every matching parameter J*.
+Theorem 1(2), p_{J*} uniquely minimizes D_KL(mu||mu0) among ensembles sharing P	149	ChromatinGCI.thm1_2_unique_minimizer	PROVED	All absolutely continuous competitors, including those of infinite divergence.
+Remark after Theorem 1: P in relint when mu and mu0 are mutually absolutely continuous	154	ChromatinGCI.remark1_mutual_ac_relint	PROVED	
+Remark after Theorem 1: V = {0} gives a.s. constant contacts and J* = 0	154	ChromatinGCI.remark1_V_trivial	PROVED	
+Remark after Theorem 1: fat Cantor example	154		NOT FORMALIZED	A specific measure-theoretic construction; not formalized here.
+Proof of Theorem 2(1), Royen's Gaussian correlation inequality [Roy14, LM17]	232-235	ChromatinGCI.thm2_1_gaussian_correlation	PROVED	Proved here for every centered Gaussian measure on R^n (singular ones included) and nonempty closed symmetric convex sets, by Royen's covariance interpolation on finite strips (route: AUDIT_NOTES.md).
+Theorem 2(1), partition and product bounds for centered Gaussian difference vectors	197-200	ChromatinGCI.thm2_1_partition	PROVED	Uses Royen's inequality, proved here (row above). Contact sets: nonempty closed convex symmetric.
+Theorem 2(1), Q_{j;ik} >= 1 and P_ijk >= P_ij P_jk P_ik	201	ChromatinGCI.thm2_1_triplet	PROVED	Separate radii per pair.
+Theorem 2(2), compaction scale mixtures	202	ChromatinGCI.thm2_2_scale_mixture	PROVED	Route difference: two-set correlation is shown to survive the scale mixture (Chebyshev association), then the product bound follows by induction.
+Theorem 2(3), joint O(d) invariance forces scalar cross-covariance blocks	203	ChromatinGCI.thm2_3_scalar_blocks	PROVED	
+Theorem 2(3), scalar pair-difference covariances allow skew-symmetric cross-blocks that change the wedge probability	203		NOT FORMALIZED	Existence of such an example is not formalized here.
+Theorem 2(3), a, b, c fixed and rho in [-1, 1]	203	ChromatinGCI.thm2_3_rho_mem_Icc	PROVED	
+Theorem 2(3), rho is the correlation of the two differences	203	ChromatinGCI.thm2_3_rho_eq_corr	PROVED	
+Theorem 2(3), open-wedge integral for |rho| < 1	205-207		NOT FORMALIZED	Rests on the noncentral chi-squared distribution, which is not in Lean's library.
+Theorem 2(3), singular boundary |rho| = 1 gives min(P_ij, P_jk)	209	ChromatinGCI.thm2_3_boundary	PROVED	
+Theorem 2(3), evenness, strict monotonicity in |rho| and the heat-kernel derivative formulas	210-216		NOT FORMALIZED	Rests on Gaussian heat-kernel calculus; not formalized here.
+Theorem 2(3), d = 3 two-dimensional clique integral and the rho = +-1 clique reduction	217-225		NOT FORMALIZED	Not formalized here.
+Theorem 2(4), tethered example: P_12, P_23 -> 1/2, P_{2;13} -> 1/6, Q_{2;13} -> 2/3 < 1	227;262-264	ChromatinGCI.thm2_4_tether	PROVED	Also: Q_{2;13} < 1 for all small epsilon.
+Theorem 3(1), Gaussian realizability iff G(P) is PSD	275;282-286	ChromatinGCI.thm3_1_realizable_iff	PROVED	Quantiles enter as values q_ij with F(q_ij) = P_ij (unique by the standing-setup row). Any covariance rank up to N-1 is allowed: no rank restriction appears.
+Theorem 3(1), equivalent form lambda_min on 1-perp >= 0	275	ChromatinGCI.thm3_1_perp_iff	PROVED	
+Proof of Theorem 3(1), N = 3: G(P) PSD amounts to the psi_d-triangle inequalities	286	ChromatinGCI.thm3_1_three_loci	PROVED	
+Theorem 3(2), psi_d-triangle inequality and the equivalent lower bound on P_ik	276	ChromatinGCI.thm3_2_psi_triangle	PROVED	
+Theorem 3(2), d = 3 and P_ij = P_jk = 1/2 give P_ik >= F(F^{-1}(0.5)/4)	276	ChromatinGCI.thm3_2_half	PROVED	The decimal value 0.101623 and the factor 1,016 are numerical evaluations, not formalized here.
+Theorem 3(3), G(P) 1 = 0	277;288	ChromatinGCI.thm3_3_kernel	PROVED	
+Theorem 3(3), lambda_min on 1-perp is concave	277;290-292	ChromatinGCI.thm3_3_concave	PROVED	
+Theorem 3(3), Jensen: E[lambda(G-hat)] <= lambda(E[G-hat])	277;292	ChromatinGCI.thm3_3_jensen	PROVED	
+Theorem 3(3), O(1/M) bias and O_p(M^{-1/2}) noise of the plug-in matrix; resampling centers at G-hat	277		NOT FORMALIZED	Asymptotic statements; not formalized here.
+Theorem 4(1), triplet dropout identity Q-tilde = Q / eta_j >= Q	302-306;316-320	ChromatinGCI.thm4_1_wedge	PROVED	Detection events jointly independent and independent of the conformation (product law). Covers 'never creates a spurious violation'.
+Theorem 4(1), k-star dropout identity	304;316-320	ChromatinGCI.thm4_1_star	PROVED	Individual contact radii.
+Theorem 4(1), conditioning on detection removes the capture factor	306	ChromatinGCI.thm4_1_complete_case	PROVED	
+Theorem 4(2), direct sticky-end competition: joint and single ligation probabilities and suppression	307-310;322-326	ChromatinGCI.thm4_2_sticky	PROVED	Uniform choice of d_end of the D neighbours; 1 <= d_end < D, including d_end = 1.
+Theorem 4(2), regular-degree factor D/(2(D-1)) in (1/2, 3/4]	311	ChromatinGCI.thm4_2_regular	PROVED	Conditional factor and its range; no separate averaging theorem.
+Theorem 5(1), packing inequality with the 3D kissing number	339-341;360-368	ChromatinGCI.thm5_1_packing	PROVED GIVEN KissingThree	Kissing number 12 in R^3 (Schutte-van der Waerden) is a named hypothesis.
+Theorem 5(1), U_3(N) is a proper subset of the cube for N >= 14	343	ChromatinGCI.thm5_1_strict_cube	PROVED GIVEN KissingThree	
+Theorem 5(1), U_3(14) is a proper subset of U_13(14)	343	ChromatinGCI.thm5_1_strict_dim13	PROVED GIVEN KissingThree	
+Theorem 5(1), mixtures need K >= ceil(|I|/12) conformations	343;368	ChromatinGCI.thm5_1_mixture	PROVED GIVEN KissingThree	
+Theorem 5(2), 3-way KL lower bound	344-346;370	ChromatinGCI.thm5_2_kl	PROVED	The bound holds for every measurable event, in particular every open wedge.
+Theorem 5(3a), Lowner anti-monotonicity: sigma'^2 >= sigma^2 and P' <= P	349-353;370-374	ChromatinGCI.thm5_3a_loewner	PROVED	Centered pseudoinverse gauge. Proved by a quadratic-form identity; Lowner's theorem is not assumed.
+Theorem 5(3b), first-order response confined to Cov S_a	354;374	ChromatinGCI.thm5_3b_response	PROVED	The Frechet derivative of J -> E_{p_J}[C] is Cov_{p_J}(C).
+Theorem 5(3b), dim S_a <= N - 1	354	ChromatinGCI.thm5_3b_dim	PROVED	
+Theorem 6(1), asymptotic normality with influence-function variance	382-385;396		NOT FORMALIZED	Needs the multivariate delta method, not in Lean's library.
+Theorem 6(1), Q >= 1 iff OR >= 1	386	ChromatinGCI.thm6_1_coop_iff_oddsRatio	PROVED	Positive off-diagonal cells.
+Theorem 6(1), Q >= 1 iff p10 p01 <= p11 p00 (positive marginals)	386	ChromatinGCI.thm6_1_coop_iff_crossProduct	PROVED	
+Theorem 6(1), Fisher exact test, bootstrap consistency, BY control	386		NOT FORMALIZED	Not formalized here.
+Theorem 6(2), minimax sample complexity Theta statements	387-391		NOT FORMALIZED	Le Cam and Ingster arguments not formalized here; the displayed computations are rows below.
+Proof of Theorem 6(2), reweighted alternative: weights, marginals, cooperativity, chi-squared divergence	400-412	ChromatinGCI.thm6_2_weights	PROVED	
+Proof of Theorem 6(2), single-triplet threshold	414-418	ChromatinGCI.thm6_2_single_threshold	PROVED	
+Proof of Theorem 6(2), scan threshold	426-428	ChromatinGCI.thm6_2_scan_threshold	PROVED	
+Proof of Theorem 6(2), log(1+K/4) >= (1/2) log K	428-432	ChromatinGCI.thm6_2_log	PROVED	
+Section 6, joint-detection example: complete-case Q = 1/5	581	ChromatinGCI.discussion_selection_example	PROVED	
+Section 3.1, numerical verification	435-443		NOT COUNTED	Outputs of numerical runs.
+Section 4, empirical analyses of tracing data	445-		NOT COUNTED	Data analyses and run outputs.
+Section 5, Brownian-dynamics simulations	Section 5		NOT COUNTED	Simulation outputs and design remarks.
+Section 6, discussion and open questions	Section 6		NOT COUNTED	Except the joint-detection example (row above).

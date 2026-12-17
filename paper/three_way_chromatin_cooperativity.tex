@@ -1,0 +1,726 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[margin=1.0in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx}
+\usepackage{booktabs,tabularx,array}
+\usepackage{enumitem}
+\usepackage{needspace}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue]{hyperref}
+\hypersetup{
+  pdftitle={Cohesin Depletion Flips Three-Way Chromatin Cooperativity from Negative to Positive},
+  pdfauthor={Dave Goel}
+}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{lemma}[proposition]{Lemma}
+\newtheorem{corollary}[proposition]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[proposition]{Definition}
+
+\newtheoremstyle{breakopen}
+  {\topsep}{\topsep}
+  {\normalfont}{}
+  {\bfseries}{.}
+  {\newline}
+  {\thmname{#1}\thmnumber{ #2}\thmnote{ (#3)}}
+\theoremstyle{breakopen}
+\newtheorem{openquestion}{Open Question}[section]
+
+\theoremstyle{remark}
+\newtheorem{remark}[proposition]{Remark}
+
+\newcommand{\bR}{\mathbb{R}}
+\newcommand{\bE}{\mathbb{E}}
+\newcommand{\bP}{\mathbb{P}}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\cI}{\mathcal{I}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\cQ}{\mathcal{Q}}
+\newcommand{\cS}{\mathcal{S}}
+\newcommand{\cU}{\mathcal{U}}
+\newcommand{\bfone}{\mathbf{1}}
+\newcommand{\bfr}{\mathbf{r}}
+\newcommand{\bfx}{\mathbf{x}}
+\newcommand{\bfu}{\mathbf{u}}
+\newcommand{\bfv}{\mathbf{v}}
+\newcommand{\bfz}{\mathbf{z}}
+\newcommand{\bfe}{\mathbf{e}}
+\newcommand{\bfzero}{\mathbf{0}}
+\newcommand{\bfmu}{\boldsymbol{\mu}}
+\newcommand{\bfeta}{\boldsymbol{\eta}}
+\newcommand{\bfF}{\mathbf{F}}
+\DeclareMathOperator{\relint}{relint}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\range}{range}
+\DeclareMathOperator{\Area}{Area}
+\DeclareMathOperator{\OR}{OR}
+\DeclareMathOperator{\RMSE}{RMSE}
+\DeclareMathOperator{\DKL}{\mathit{D}_{KL}}
+\DeclareMathOperator{\dKL}{\mathit{d}_{KL}}
+\DeclareMathOperator{\dTV}{\mathit{d}_{TV}}
+\DeclareMathOperator{\lig}{lig}
+\DeclareMathOperator{\med}{med}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\spanop}{span}
+
+\setlist[enumerate]{leftmargin=2.1em,itemsep=2pt,topsep=3pt}
+\setlist[itemize]{leftmargin=1.8em,itemsep=2pt,topsep=3pt}
+\raggedbottom
+
+\title[Cohesin Depletion Flips Three-Way Chromatin Cooperativity]{Cohesin Depletion Flips Three-Way Chromatin Cooperativity from Negative to Positive}
+\author{Dave Goel}
+\keywords{chromatin folding, Gaussian correlation inequality, cohesin loop extrusion, three-way cooperativity, Euclidean distance matrix, single-cell chromatin tracing, polymer physics}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize First version: December 17, 2026. This version: December 17, 2026.
+\end{center}
+\vspace{0.5\baselineskip}
+
+\begin{abstract}
+Static pairwise Hi-C maps alone cannot tell active loop extrusion apart from equilibrium folding: any pairwise contact matrix $P$ inside the relative interior of the realizable set of a confined polymer law $\mu_0$ on $\Omega^N \subset (\bR^d)^N$ is reproduced by a unique equilibrium pairwise Boltzmann model $p_{J^*} \ll \mu_0$. Three-way contacts are more constraining. For any centered Gaussian polymer, Royen's Gaussian correlation inequality forces $\cQ_{j;ik} = P_{j;ik}/(P_{ij}P_{jk}) \ge 1$, even with spatial anisotropy, repulsive springs, or compaction scale mixtures. For jointly isotropic Gaussian polymers, Schoenberg's theorem characterizes pairwise realizability, and L\"owner anti-monotonicity rules out contact gains when attractive springs are removed at fixed cutoff. In the human single-cell tracing data of Bintu et al.\ and Su et al., wild-type chromosomes break $\cQ_{j;ik} \ge 1$ hundreds to thousands of times. Six hours of RAD21 depletion cut unfiltered violations nearly fifty-fold ($397 \to 8$ BH, $189 \to 7$ BY), flip median $\log(\cQ/\cQ^{\mathrm{Gauss}})$ from $-0.0700$ to $+0.0594$, and boost distal contacts by up to $137\%$. Selected theoretical results of this paper are formalized in Lean.\footnotemark
+\end{abstract}
+\footnotetext{Theorems 1, 4 and 5 (the regular-degree factor of Theorem 4(2) conditionally on the conformation), parts (1), (2) and (4) of Theorem 2, the scalar blocks, correlation range and singular wedge boundary of Theorem 2(3), the realizability criterion and $\psi_d$-triangle inequality of Theorem 3 with the concavity and Jensen steps of 3(3), the odds-ratio equivalence of Theorem 6(1) and the finite algebra of the lower bound in Theorem 6(2) are proved in Lean 4 and checked with lake comparator using nanoda 0.4.32. They follow from Lean's standard axioms, and Theorem 5(1) also uses the kissing number of three-dimensional space as an explicit hypothesis; Royen's Gaussian correlation inequality used for Theorem 2 is proved as well. The integral formulas of Theorem 2(3), the asymptotic and minimax rate statements of Theorems 3(3) and 6, and the data analyses are not formalized. Lean source: \url{https://github.com/david44hello/paper_three-way-chromatin-cooperativity/tree/v1/lean}}
+
+\section{Introduction}\label{sec:intro}
+
+In interphase mammalian nuclei, chromosomes organize into topologically associating domains (TADs), chromatin loops, and A/B compartments across kilobase-to-megabase distances~\cite{LA09,Fud16,GMM16,ZW15,DP16,Rao17}. Two main families of polymer models compete to account for this folding. In active loop extrusion, ATP-driven cohesin complexes extrude chromatin loops until they are blocked at convergent CTCF sites~\cite{Fud16,GMM16,Rao17}. In equilibrium folding, the work is done by pairwise monomer attractions or microphase separation. Examples include maximum-entropy Boltzmann Hamiltonians (MiChroM)~\cite{ZW15,DP16} and Gaussian polymer networks such as HIPPS, DIMES, HLM, and generalized Rouse models~\cite{ST21,ST23,LZH21,SST25}.
+
+\begin{figure}[t!]
+\centering
+\includegraphics[width=0.84\textwidth]{figures/fig1_cohesin_switch.pdf}
+\caption{Cohesin depletion and the Gaussian correlation bound on human HCT116 \texttt{chr21:34.6--37.1~Mb} ($R_c = 250\ \mathrm{nm}$~\cite{Bin18}). (a)~Wild-type chromosomes ($11{,}631$ traces, cohesin intact). The top 30 wild-type Royen-violating triplets sit inside the red hatched zone $\cQ_{j;ik} < 1$, which Theorem~\ref{thm:royen} excludes for centered Gaussian polymers and compaction scale mixtures. Matched isotropic 3D Gaussian controls stay on the curve $\cQ = \cQ^{\mathrm{Gauss}}$ with no rejections. (b)~Same locus and axes after 6-hour RAD21 loss (\texttt{+Auxin}, $9{,}526$ traces). Those triplets shift up to and above $\cQ = 1$, unfiltered Royen violations drop $49.6$-fold ($397 \to 8$ BH; $189 \to 7$ BY), all $12$ pairwise $\psi_3$-triangle violations vanish, and shared median $\log(\cQ/\cQ^{\mathrm{Gauss}})$ flips from $-0.0700$ to $+0.0594$ ($400/400$ trace bootstrap resamples positive).}
+\label{fig:cohesin-switch}
+\end{figure}
+
+Bulk proximity-ligation assays such as Hi-C and Micro-C measure only population-averaged pairwise contact frequencies $P_{ij}$. Polymer inversion methods routinely fit equilibrium or Gaussian ensembles to those pairwise matrices and then use the fits to predict unobserved three-way and $k$-way enhancer--promoter hubs~\cite{ST21,ST23,LZH21,SST25,Kum26}. Earlier work derived Gaussian multi-way formulas from pairwise inputs, including hard-cutoff evaluations in HLM~\cite{LZH21}. Gaussian active steady states have been mapped onto passive Hookean spring networks~\cite{Goy23}. Multi-way contacts before and after cohesin loss have been compared with single-cell 3D tracing~\cite{Bin18,Su20,Tak21,Tak25} and with multi-contact sequencing (SPRITE, Pore-C, Tri-C, Multiplex-GAM)~\cite{Qui18,Des22,Oud18,Bea23,WYG24,Kar25}.
+
+Section~\ref{sec:theory} collects five parameter-free bounds on pairwise and multi-way contact statistics. The first, Theorem~\ref{thm:blindness}, extends Gaussian active-to-passive mappings~\cite{Goy23} to any confined, self-avoiding polymer reference measure $\mu_0$: every interior pairwise contact map has a unique equilibrium pairwise-interaction Boltzmann realization. Three-way statistics carry more information. Theorem~\ref{thm:royen} uses Royen's Gaussian correlation inequality to prove $\cQ_{j;ik} \ge 1$ for every centered Gaussian polymer. Arbitrary anisotropy, repulsive harmonic springs $k_{ik} < 0$~\cite{ST21,ST23,LZH21}, and cell-to-cell compaction scale mixtures are all allowed. The same theorem evaluates the exact jointly isotropic 3-way manifold. Theorem~\ref{thm:edm} characterizes isotropic $d$-dimensional Gaussian pairwise realizability through the $\chi_d^2$-quantile matrix on $\bfone^\perp$. Theorem~\ref{thm:dropout} treats independent locus capture efficiencies $\eta_i$ and direct sticky-end competition ($d_{\mathrm{end}} = 2$). Finally, Theorem~\ref{thm:loewner} gives 3D kissing-number packing inequalities, a 3-way KL lower bound, and L\"owner monotonicity ($\Delta P_{uv} \le 0$) when attractive harmonic bonds are weakened or deleted.
+
+Section~\ref{sec:inference} derives trace-level inference and continuous-space minimax sample complexity (Theorem~\ref{thm:minimax}), checked across two independent numerical codes. Section~\ref{sec:atlas} applies these tests to the single-cell 3D tracing datasets of Bintu et al.~\cite{Bin18} and Su et al.~\cite{Su20} (Figures~\ref{fig:cohesin-switch}--\ref{fig:loewner}). Section~\ref{sec:md} presents 3D soft-core Brownian-dynamics simulations of excluded volume, loop extrusion, and pairwise attractions, and Section~\ref{sec:discussion} addresses sampling assumptions, scope, and open questions.
+
+\begin{figure}[t!]
+\centering
+\includegraphics[width=0.90\textwidth]{figures/fig2_atlas_and_md.pdf}
+\caption{Median $\log(\cQ/\cQ^{\mathrm{Gauss}})$ in human 3D tracing and Brownian-dynamics polymers. (a)~Human 3D tracing datasets ($R_c = 250\ \mathrm{nm}$~\cite{Bin18}) together with matched isotropic 3D Gaussian and bimodal scale-mixture controls; HCT116 \texttt{34.6--37.1~Mb} error bars give $95\%$ trace block-bootstrap intervals. (b)~Soft-core Brownian-dynamics chains ($4{,}096 \times 83$ monomers, $R_c = 1.65$, 10th--90th percentile error bars over feasible triplets). Bare excluded volume (\texttt{B1a}, \texttt{B2b}) and loop extrusion (\texttt{B2a}) fall below zero with Royen violations; adding fitted pairwise attractions (\texttt{B3a}, $\RMSE = 0.0076$) moves the median from $-0.0413$ to $+0.0788$ with no $z < -3$ violations.}
+\label{fig:atlas-md}
+\end{figure}
+
+\section{Universal Obstructions and Symmetry-Breaking Invariants}\label{sec:theory}
+
+\subsection{Standing Setup and Consistent Hinge Notation}
+
+Index $N \ge 3$ genomic loci along a chromosome segment by $[N]$, with $d$-dimensional coordinates $\bfr = (\bfr_1, \dots, \bfr_N) \in \Omega^N \subset (\bR^d)^N$ in a measurable nuclear confinement domain $\Omega \subset \bR^d$ ($d = 3$ in practice). Pick an edge set $E \subseteq \binom{[N]}{2}$ of size $m = |E|$ and contact radii $R_{ij} > 0$ (usually a common cutoff $R_{ij} \equiv R_c$). We write
+\[
+  C_{ij}(\bfr) := \bfone_{\{\|\bfr_i - \bfr_j\|_2 \le R_{ij}\}}, \qquad E_{ij} := \{\bfr : \|\bfr_i - \bfr_j\|_2 \le R_{ij}\}
+\]
+for the contact indicators and contact events. For a conformational law $\mu$, put $P_{ij} := \bP_\mu(E_{ij})$. Throughout this paper, the shared hinge locus $j$ stands before the semicolon: $P_{j;ik} := \bP_\mu(E_{ij} \cap E_{jk})$ is the open-wedge contact probability hinged at $j$ for distinct flanking loci $i \neq k$, and $P_{ijk} := \bP_\mu(E_{ij} \cap E_{jk} \cap E_{ik})$ is the three-way clique probability. Define the open-wedge cooperativity ratio
+\[
+  \cQ_{j;ik} := \frac{P_{j;ik}}{P_{ij}\,P_{jk}} \qquad (P_{ij}, P_{jk} > 0).
+\]
+In the data analysis (Section~\ref{sec:atlas}), a named triplet $\mathrm{seg}(i, j, k)$ always denotes the ordered triple $(\text{flank } i,\, \text{hinge } j,\, \text{flank } k)$ matching $\cQ_{j;ik}$. Let $F_{\chi_d^2} : (0, \infty) \to (0, 1)$ and $f_{\chi_d^2}$ be the $\chi_d^2$ distribution function and density. Write $H := I_N - \frac{1}{N}\bfone\bfone^\top$ for the orthogonal projection onto $\bfone^\perp \subset \bR^N$, and $\DKL(\mu \| \nu)$ for the Kullback--Leibler divergence in nats.
+
+\subsection{Equilibrium Pairwise-Boltzmann Surjectivity}
+
+The first result needs no Gaussian assumption. It rests on exponential-family duality and Csisz\'ar's $I$-projection~\cite{Csi75,WJ08}, which apply to arbitrary non-Gaussian polymer backbones, and it marks the boundary of what a pairwise Hi-C map can identify.
+
+\begin{theorem}[Interior pairwise Hi-C blindness]\label{thm:blindness}
+Let $\mu_0$ be a reference probability measure on $\Omega^N$. It may encode arbitrary polymer connectivity, bending stiffness, steric excluded volume, and nuclear confinement, with no Gaussian assumption. Let $C : \Omega^N \to [0,1]^m$ be a measurable vector of bounded pairwise contact kernels. Write $\cP(\mu_0) := \{\bE_\mu[C] : \mu \ll \mu_0\}$ for the set of realizable contact maps, and write its affine hull as $\cA = P_0 + V$ with tangent subspace $V \subseteq \bR^m$. Consider the equilibrium pairwise-interaction Boltzmann exponential family
+\[
+  \cE_{\mathrm{pair}}(\mu_0) := \left\{ p_J : \frac{dp_J}{d\mu_0}(\bfr) = \frac{\exp(\langle J, C(\bfr)\rangle)}{Z(J)},\; J \in \bR^m \right\}.
+\]
+For every pairwise contact map $P$ in the relative interior $\relint\cP(\mu_0)$, the following hold:
+\begin{enumerate}
+  \item There is a unique coupling vector $J^* \in V$ whose equilibrium pairwise Boltzmann polymer $p_{J^*} \in \cE_{\mathrm{pair}}(\mu_0)$ satisfies $\bE_{p_{J^*}}[C] = P$.
+  \item For every ensemble $\mu \ll \mu_0$ satisfying $\bE_\mu[C] = P$ and $\DKL(\mu \| \mu_0) < \infty$, and for every $p_J \in \cE_{\mathrm{pair}}(\mu_0)$, the Csisz\'ar Pythagorean identity holds:
+  \[
+    \DKL(\mu \| p_J) = \DKL(\mu \| p_{J^*}) + \DKL(p_{J^*} \| p_J).
+  \]
+  In particular, setting $p_J = \mu_0$ ($J = 0$) shows that $p_{J^*}$ uniquely minimizes $\DKL(\mu \| \mu_0)$ among all equilibrium and non-equilibrium ensembles sharing contact map $P$.
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}[Scope of the relative-interior hypothesis]
+Neither $\mu \ll \mu_0$ nor full topological support guarantees $P \in \relint\cP(\mu_0)$ for general measurable kernels. For example, condition a uniform reference law on the complement of a positive-measure fat Cantor contact set. The conditioned law keeps full topological support, yet it puts $P = 0$ on the relative boundary. On the other hand, $P \in \relint\cP(\mu_0)$ holds automatically whenever $\mu$ and $\mu_0$ are mutually absolutely continuous. This is the case, for instance, in ergodic finite-temperature overdamped dynamics with strictly positive density relative to $\mu_0$ on the contact strata. When $V = \{0\}$, every contact is $\mu_0$-a.s.\ constant and $J^* = 0 \in V$.
+\end{remark}
+
+\begin{proof}[Proof of Theorem~\ref{thm:blindness}]
+Since the contact indicators take values in $[0,1]^m$, the log-partition function $\Lambda(J) := \log Z(J)$ is smooth on $\bR^m$. Its first two derivatives are
+\[
+  \nabla\Lambda(J) = \bE_{p_J}[C], \qquad \nabla^2\Lambda(J) = \Cov_{p_J}(C) \succeq 0.
+\]
+Take $v \in V$ with $\langle v, \nabla^2\Lambda(J) v\rangle = 0$. Mutual absolute continuity of $p_J$ and $\mu_0$ forces $\langle v, C\rangle$ to be constant $\mu_0$-a.s. Thus $v \perp V$, so $v = 0$ and $\Lambda|_V$ is strictly convex.
+
+Now suppose $V \neq \{0\}$ and set $F_P(J) := \Lambda(J) - \langle J, P\rangle$ on $V$. Because $P \in \relint\cP(\mu_0)$, there exists $\varepsilon_0 > 0$ such that $P + w \in \cP(\mu_0)$ for every $w \in V$ with $\|w\|_2 \le 2\varepsilon_0$. For each unit vector $v \in S_V := \{v \in V : \|v\|_2 = 1\}$, pick $\mu_v \ll \mu_0$ with $\bE_{\mu_v}[\langle v, C - P\rangle] = 2\varepsilon_0$, and set
+\[
+  U_v := \{\langle v, C - P\rangle > \varepsilon_0\}, \qquad g(v) := \mu_0(U_v).
+\]
+The mean $2\varepsilon_0$ of $\langle v, C - P\rangle$ under $\mu_v$ exceeds $\varepsilon_0$, so $\mu_v(U_v) > 0$, and $\mu_v \ll \mu_0$ then gives $g(v) > 0$. If $v_n \to v$, then $\bfone_{U_v} \le \liminf \bfone_{U_{v_n}}$, and Fatou's lemma shows that $g$ is lower semicontinuous on the compact unit sphere $S_V$. A lower semicontinuous function attains its infimum on a compact set. Hence $\delta_0 := \inf_{v \in S_V} g(v) > 0$, and as $t = \|J\|_2 \to \infty$,
+\[
+  F_P(tv) = \log \int e^{t\langle v, C - P\rangle}\,d\mu_0 \ge \varepsilon_0 t + \log \delta_0 \longrightarrow +\infty.
+\]
+
+Strict convexity and coercivity now give $F_P|_V$ a unique minimizer $J^* \in V$. At this point the stationarity condition $\nabla_V F_P(J^*) = 0$ says that $\bE_{p_{J^*}}[C] - P \in V^\perp$. But both $\bE_{p_{J^*}}[C]$ and $P$ lie in $\cA = P_0 + V$, so their difference lies in $V$ as well. The only vector in $V \cap V^\perp$ is zero, and hence $\bE_{p_{J^*}}[C] = P$.
+
+For~(2), let $\mu \ll \mu_0$ satisfy $\bE_\mu[C] = P$ and $\DKL(\mu\|\mu_0) < \infty$. Expanding the log-density ratio gives
+\[
+  \DKL(\mu \| p_J) - \DKL(\mu \| p_{J^*}) = \langle J^* - J, \bE_\mu[C]\rangle - \Lambda(J^*) + \Lambda(J) = \DKL(p_{J^*} \| p_J).
+\]
+Taking $J = 0$ shows that $p_{J^*}$ uniquely minimizes $\DKL(\mu \| \mu_0)$.
+\end{proof}
+
+\subsection{Universal Royen Gaussian Positive-Cooperativity Law and Zero-Parameter 3-Way Manifold}
+
+Harmonic chromatin networks such as HIPPS, DIMES, HLM, and generalized Rouse models~\cite{ST21,ST23,LZH21,SST25} use the quadratic translation-invariant energy
+\[
+  U(\bfr) = \frac{1}{2}\sum_{i<j} k_{ij}\|\bfr_i - \bfr_j\|_2^2 = \frac{1}{2}\bfr^\top (K \otimes I_d)\bfr,
+\]
+with precision matrix
+\[
+  K = \sum_{i<j} k_{ij}(\bfe_i - \bfe_j)(\bfe_i - \bfe_j)^\top.
+\]
+The springs may be attractive ($k_{ij} > 0$) or repulsive ($k_{ij} < 0$), as long as $\ker K = \spanop(\bfone)$ and $K|_{\bfone^\perp} \succ 0$. General anisotropic precision matrices on coordinate differences fit the same framework.
+
+\begin{theorem}[Universal Gaussian positive cooperativity and exact 3-way manifold]\label{thm:royen}
+\mbox{}
+\begin{enumerate}
+  \item Let $\bfr = (\bfr_1, \dots, \bfr_N) \in (\bR^d)^N$ be any polymer ensemble whose $(N-1)d$-dimensional difference vector $\bfx := (\bfr_2 - \bfr_1, \dots, \bfr_N - \bfr_1)$ is centered Gaussian, $\bfx \sim \mathcal{N}(\bfzero, \Sigma_{\mathrm{diff}})$, with $\Sigma_{\mathrm{diff}} \succeq 0$. This includes every translation-invariant HIPPS, DIMES, HLM, and Rouse network in any dimension $d \ge 1$, allowing arbitrary spatial anisotropy as well as repulsive springs $k_{ij} < 0$ that preserve stability on $\bfone^\perp$. Take any finite family of nonempty, closed, convex, origin-symmetric contact sets $\{B_e\}_{e \in S} \subset \bR^d$ ($B_e = -B_e$, including centered Euclidean balls $\|\bfr_i - \bfr_j\|_2 \le R_e$). Then for every partition $S = S_1 \sqcup S_2$,
+  \[
+    \bP\!\left(\bigcap_{e \in S} E_e\right) \ge \bP\!\left(\bigcap_{e \in S_1} E_e\right)\,\bP\!\left(\bigcap_{e \in S_2} E_e\right) \ge \prod_{e \in S} \bP(E_e).
+  \]
+  In particular, every triplet satisfies $\cQ_{j;ik} \ge 1$ and $P_{ijk} \ge P_{ij} P_{jk} P_{ik}$.
+  \item Now suppose $\bfx = \xi \cdot \mathbf{Z}$, where $\mathbf{Z} \sim \mathcal{N}(\bfzero, \Sigma_{\mathrm{diff}})$ is centered Gaussian and $\xi > 0$ is an independent positive random scale factor, representing cell-to-cell compaction or nuclear-volume heterogeneity~\cite{ENT18}. Then $\bP(\bigcap_{e \in S} E_e) \ge \prod_{e \in S} \bP(E_e)$ and $\cQ_{j;ik} \ge 1$ continue to hold for all triplets.
+  \item Consider a jointly isotropic $d$-dimensional centered Gaussian polymer $\bfr \sim \mathcal{N}(\bfzero, \Sigma \otimes I_d)$ with common cutoff $R_c > 0$. Joint $O(d)$-rotational invariance forces scalar cross-covariance blocks $\Cov(\bfr_i - \bfr_j, \bfr_k - \bfr_j) = \rho\sigma_{ij}\sigma_{jk} I_d$, as in HIPPS, DIMES, HLM, and Rouse networks. By contrast, requiring only scalar pair-difference covariances allows non-scalar skew-symmetric cross-blocks that change the joint wedge probability. Any realizable pairwise triplet $(P_{ij}, P_{jk}, P_{ik}) \in (0,1)^3$ uniquely fixes $a := \sqrt{F_{\chi_d^2}^{-1}(P_{ij})}$, $b := \sqrt{F_{\chi_d^2}^{-1}(P_{jk})}$, $c := \sqrt{F_{\chi_d^2}^{-1}(P_{ik})}$, and the vertex-$j$ Law-of-Cosines correlation $\rho := (a^{-2} + b^{-2} - c^{-2}) / (2 a^{-1} b^{-1}) \in [-1, 1]$:
+  \begin{itemize}
+    \item When $|\rho| < 1$,
+    \[
+      P_{j;ik}^{\mathrm{Gauss}}(a, b; \rho) = \int_0^{a^2} f_{\chi_d^2}(t)\, F_{\chi_d'^2\!\left(\frac{\rho^2 t}{1-\rho^2}\right)}\!\left(\frac{b^2}{1-\rho^2}\right)\,dt,
+    \]
+    whereas at the singular boundary $|\rho| = 1$, $P_{j;ik}^{\mathrm{Gauss}}(a, b; \pm 1) = \min(P_{ij}, P_{jk})$.
+    \item For fixed $a, b > 0$, the map $\rho \mapsto P_{j;ik}^{\mathrm{Gauss}}(a, b; \rho)$ is even and strictly increasing in $|\rho| \in [0, 1]$ for all $d \ge 1$. For $\tau \in (0, 1)$, its heat-kernel derivative is
+    \begin{align*}
+      \frac{\partial}{\partial \tau} P_{j;ik}^{\mathrm{Gauss}}(a, b; \tau) &= \frac{2}{\pi\sqrt{1-\tau^2}}\exp\!\left(-\frac{a^2+b^2}{2(1-\tau^2)}\right)\sinh\!\left(\frac{\tau a b}{1-\tau^2}\right) > 0 \qquad (d = 1), \\[6pt]
+      \frac{\partial}{\partial \tau} P_{j;ik}^{\mathrm{Gauss}}(a, b; \tau) &= \frac{2\,a^{d-1} b^{d-1} \omega_d \omega_{d-1}}{(2\pi)^d (1-\tau^2)^{d/2}} \exp\!\left(-\frac{a^2+b^2}{2(1-\tau^2)}\right) \\
+      &\quad \times \int_0^1 z\,\sinh\!\left(\frac{\tau a b}{1-\tau^2} z\right)(1-z^2)^{\frac{d-3}{2}}\,dz > 0 \qquad (d \ge 2),
+    \end{align*}
+    where $\omega_d = \Area(S^{d-1})$. As a result, at fixed marginals $(P_{ij}, P_{jk})$, decreasing a non-positive correlation $\rho \le 0$ toward $-1$ strictly increases $\cQ_{j;ik}^{\mathrm{Gauss}}(a, b; \rho)$ toward $\min(P_{ij}, P_{jk})/(P_{ij} P_{jk})$.
+    \item In dimension $d = 3$ with $|\rho| < 1$, the 9D three-way clique probability collapses to the 2D integral
+    \[
+      P_{ijk}^{\mathrm{Gauss}}(a, b, c) = \frac{1}{\pi (1-\rho^2)^{3/2}} \int_0^a \int_0^b r^2 s^2 \exp\!\left(-\frac{r^2 + s^2}{2(1-\rho^2)}\right) \cI\!\left(\frac{\rho r s}{1-\rho^2},\, z_{\min}(r, s)\right) ds\,dr.
+    \]
+    Here $\cI(\kappa, z_0) := \int_{z_0}^1 e^{\kappa z}\,dz$, and for $rs > 0$ (hence almost everywhere),
+    \[
+      z_{\min}(r, s) := \max\!\left(-1,\, \min\!\left(1,\, \frac{(r/a)^2 + (s/b)^2 - 1}{2(r/a)(s/b)}\right)\right).
+    \]
+    At $\rho = \pm 1$, one has $\bfv = \pm\bfu$ almost surely, so the clique event reduces to the 1D $\chi_3$ bound $\|\bfu\|_2 \le \min(a, b, |a^{-1} \mp b^{-1}|^{-1})$, with $0^{-1} := +\infty$ when $\rho = +1$ and $a = b$.
+  \end{itemize}
+  \item The centering hypothesis is sharp. Tether loci $1, 2, 3$ to collinear fixed spatial landmarks $\bfmu_1 = (-L,0,0)$, $\bfmu_2 = \bfzero$, and $\bfmu_3 = (+L,0,0)$, with $\bfr_m = \bfmu_m + \varepsilon\bfz_m$ for $\bfz_m \stackrel{\text{i.i.d.}}{\sim} \mathcal{N}(\bfzero, I_3)$ and cutoff $R_c = L$. Then $\lim_{\varepsilon \downarrow 0} \cQ_{2;13} = \frac{1/6}{(1/2)^2} = \frac{2}{3} < 1$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~(1), let $\gamma$ be the centered Gaussian law of $\bfx$ supported on $W := \range(\Sigma_{\mathrm{diff}}) \subseteq \bR^{(N-1)d}$, and for each edge $e = \{i, j\}$ write $L_e(\bfx) := \bfr_i - \bfr_j$. Since each $B_e$ satisfies $B_e = -B_e$, each linear preimage $L_e^{-1}(B_e) \cap W$ is nonempty, closed, convex, and origin-symmetric, and the finite intersections $A_r := \bigcap_{e \in S_r} L_e^{-1}(B_e) \cap W$ ($r = 1, 2$) keep all four properties. Royen's (2014) Gaussian correlation inequality~\cite{Roy14,LM17} therefore applies and gives
+\[
+  \gamma(A_1 \cap A_2) \ge \gamma(A_1)\,\gamma(A_2).
+\]
+Induction over $e \in S$ then yields the product bound $\prod_{e \in S} \bP(E_e)$.
+
+For~(2), condition on $\xi = s > 0$ and define $f_e(s) := \bP(L_e \mathbf{Z} \in s^{-1} B_e)$. Part~(1), applied to $\mathbf{Z}$, gives
+\[
+  \bP\Big(\bigcap_{e \in S} E_e \;\Big|\; \xi = s\Big) \ge \prod_{e \in S} f_e(s).
+\]
+Since $\bfzero \in B_e$ and $B_e$ is convex and symmetric, the dilates $s^{-1} B_e$ shrink as $s$ grows, so every $f_e(s)$ is nonincreasing in $s > 0$. All the $f_e$ move in the same direction, and iterated Chebyshev association gives
+\[
+  \bE_\xi\!\left[\prod_{e \in S} f_e(\xi)\right] \ge \prod_{e \in S} \bE_\xi[f_e(\xi)],
+\]
+which is the radial scale-mixture GCI~\cite{ENT18}.
+
+For~(3), set $\bfu := (\bfr_i - \bfr_j)/\sigma_{ij}$ and $\bfv := (\bfr_k - \bfr_j)/\sigma_{jk}$, so that $\Cov(\bfu, \bfv) = \rho I_d$. Conditioning on $t = \|\bfu\|_2^2 \sim \chi_d^2$ produces the noncentral-$\chi_d^2$ open-wedge integral. The derivative in $\tau$ comes from the Gaussian heat identity
+\[
+  \partial_\tau \phi_\tau = \sum_{m=1}^d \partial_{u_m}\partial_{v_m}\phi_\tau,
+\]
+combined with the divergence theorem on $B_a \times B_b$. In dimension $d = 1$ the boundaries are just $\partial B_a = \{\pm a\}$ and $\partial B_b = \{\pm b\}$, and the four boundary terms combine to
+\[
+  2[\phi_\tau(a,b) - \phi_\tau(a,-b)] = \frac{2}{\pi\sqrt{1-\tau^2}}\exp\!\left(-\frac{a^2+b^2}{2(1-\tau^2)}\right)\sinh\!\left(\frac{\tau ab}{1-\tau^2}\right) > 0.
+\]
+When $d \ge 2$, we integrate over $\partial B_a \times \partial B_b$ and pair $\hat{\bfv}$ with $-\hat{\bfv}$. This pairing turns $z e^{\kappa z}$ into $2z\sinh(\kappa z) > 0$ on $(0, 1]$. Finally, for $d = 3$ and $|\rho| < 1$, integrating against
+\[
+  (4\pi r^2\,dr)(2\pi s^2\,ds\,dz)/(2\pi)^3
+\]
+produces the prefactor $1/\pi$ in $P_{ijk}^{\mathrm{Gauss}}$.
+
+For~(4), send $\varepsilon \downarrow 0$. In this limit $E_{12}$ becomes $z_{2,x} \le z_{1,x}$ and $E_{23}$ becomes $z_{3,x} \le z_{2,x}$, so
+\[
+  \bP(z_{3,x} \le z_{2,x} \le z_{1,x}) = \frac{1}{6}, \qquad \lim_{\varepsilon \downarrow 0} P_{12} = \lim_{\varepsilon \downarrow 0} P_{23} = \frac{1}{2}. \qedhere
+\]
+\end{proof}
+
+\subsection{Exact \texorpdfstring{$\chi_d^2$}{chi-squared}-Euclidean Realizability and Plug-In Spectral Diagnostic}
+
+For isotropic Gaussian polymers, pairwise realizability turns out to be a Euclidean distance matrix question. Schoenberg's (1935) criterion~\cite{Sch35}, applied to the $\chi_d^2$-quantile contact map, answers it.
+
+\begin{theorem}[Pairwise Gaussian realizability and finite-sample spectral diagnostic]\label{thm:edm}
+Let $P = (P_{ij})$ be a symmetric matrix with $P_{ii} = 1$ and $P_{ij} \in (0,1)$ for $i \neq j$. Put $\psi_d(p) := [F_{\chi_d^2}^{-1}(p)]^{-1/2} > 0$, $D_{ij}(P) := \psi_d(P_{ij})^2 = [F_{\chi_d^2}^{-1}(P_{ij})]^{-1}$ with $D_{ii} = 0$, and $G(P) := -\frac{1}{2} H D(P) H$.
+\begin{enumerate}
+  \item A centered isotropic $d$-dimensional Gaussian polymer $\mathcal{N}(\bfzero, \Sigma \otimes I_d)$ ($\Sigma \succeq 0$) with cutoff $R_c > 0$ reproduces $P_{ij}$ for every pair if and only if $G(P) \succeq 0$, or equivalently $\lambda_{\min}^\perp(G(P)) := \lambda_{\min}(G(P)|_{\bfone^\perp}) \ge 0$. Any covariance rank up to $N-1$ is permitted, unlike deterministic 3D point-cloud MDS where rank cannot exceed $3$.
+  \item Every isotropic $d$-dimensional Gaussian polymer obeys the $\psi_d$-triangle inequality $\psi_d(P_{ik}) \le \psi_d(P_{ij}) + \psi_d(P_{jk})$ for every triplet, equivalently $P_{ik} \ge F_{\chi_d^2}([\psi_d(P_{ij}) + \psi_d(P_{jk})]^{-2})$. When $d = 3$ and $P_{ij} = P_{jk} = \frac{1}{2}$, this forces $P_{ik} \ge F_{\chi_3^2}(F_{\chi_3^2}^{-1}(0.5)/4) \approx 0.101623$, more than $1{,}016\times$ larger than a mutually exclusive $10^{-4}$ contact.
+  \item Since $G(P)\bfone = \bfzero$, spectral testing evaluates $\lambda_{\min}^\perp(G(\hat P))$ on $\bfone^\perp$ after dropping or clipping boundary entries $\hat P_{ij} \in \{0, 1\}$. Fix $N$ and $\epsilon_0 \in (0, \frac{1}{2})$, assume $P_{ij} \in (\epsilon_0, 1 - \epsilon_0)$ for every pair, and clip each $\hat P_{ij}$ to $[\epsilon_0, 1 - \epsilon_0]$, or to $[\delta_M, 1 - \delta_M]$ with $\delta_M \ge M^{-k}$ for a fixed $k$ (for example $\delta_M = 1/(2M)$). Then, from $M$ i.i.d.\ cells of a Gaussian polymer, $\hat G = G(\hat P)$ carries both $O(M^{-1})$ curvature bias from $F_{\chi_d^2}^{-1}$ and $O_p(M^{-1/2})$ sampling noise. Because $\lambda_{\min}^\perp(\cdot)$ is concave, $\bE[\lambda_{\min}^\perp(\hat G)] \le \lambda_{\min}^\perp(\bE[\hat G])$, and naive nonparametric resampling centers at $\hat G$ rather than on the PSD cone $G \succeq 0$. A negative plug-in eigenvalue $\lambda_{\min}^\perp(\hat G) < 0$ is therefore not on its own evidence against Gaussianity.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Parts~(1) and~(2) are Schoenberg's theorem~\cite{Sch35} in this setting. Suppose first that the isotropic Gaussian law $\mathcal{N}(\bfzero, \Sigma \otimes I_d)$ reproduces $P$, and set $\tilde\Sigma := R_c^{-2}\Sigma$. The squared-distance matrix and its double centering then satisfy
+\[
+  D_{ij} = \tilde\Sigma_{ii} + \tilde\Sigma_{jj} - 2\tilde\Sigma_{ij}, \qquad G(P) = -\frac{1}{2} H D(P) H = H\tilde\Sigma H \succeq 0.
+\]
+Conversely, suppose $G(P) \succeq 0$, and take $\Sigma := R_c^2 G(P) \succeq 0$. Then $G_{ii} + G_{jj} - 2G_{ij} = D_{ij}$, so this Gaussian law reproduces every pairwise contact probability $P_{ij}$. When $N = 3$, the condition $G(P) \succeq 0$ amounts to the $\psi_d$-triangle inequality.
+
+For~(3), note first that $H\bfone = \bfzero$. The map
+\[
+  A \longmapsto \lambda_{\min}^\perp(A) = \inf_{u \in \bfone^\perp,\, \|u\|_2=1} u^\top A u
+\]
+is an infimum of linear functions of $A$, hence concave. Jensen's inequality then gives $\bE[\lambda_{\min}^\perp(\hat G)] \le \lambda_{\min}^\perp(\bE[\hat G])$.
+\end{proof}
+
+For this reason, the EDM diagnostics in Section~\ref{sec:atlas} are exploratory. They draw parametric Gaussian nulls from the nearest PSD projection $\hat\Sigma_{\mathrm{proj}} := \Pi_{\succeq 0}(G(\hat P))$, with the same trace count $M$ and missingness mask as the data. One plug-in projection is a finite-sample diagnostic. It does not prove uniform level control across the boundary of the composite PSD cone.
+
+\subsection{Capture-Efficiency Monotonicity and Direct-Ligation Sticky-End Competition}
+
+\begin{theorem}[Independent-dropout monotonicity and direct sticky-end suppression]\label{thm:dropout}
+\mbox{}
+\begin{enumerate}
+  \item Suppose each locus $i$ is observed independently with unknown capture probability $\eta_i \in (0, 1]$, independent of 3D conformation (MCAR). For pairwise distinct loci $j, i_1, \dots, i_k$, the observed pairwise and $k$-star probabilities satisfy
+  \[
+    \tilde\cQ_{j;ik} = \frac{\tilde P_{j;ik}}{\tilde P_{ij}\tilde P_{jk}} = \frac{1}{\eta_j}\,\cQ_{j;ik} \ge \cQ_{j;ik}, \qquad \tilde\cQ_{j;i_1,\dots,i_k} = \frac{\tilde P_{j;i_1,\dots,i_k}}{\prod_{r=1}^k \tilde P_{j i_r}} = \frac{1}{\eta_j^{k-1}}\,\cQ_{j;i_1,\dots,i_k} \ge \cQ_{j;i_1,\dots,i_k}.
+  \]
+  So unknown independent locus dropout can only raise $\tilde\cQ$; it never creates a spurious violation $\tilde\cQ < 1$. In bulk assays such as SPRITE and Pore-C the per-cell detection indicators $O_i$ are unobserved, and the bound applies as stated. Single-cell 3D imaging observes $(O_i, O_j, O_k)$ in every cell, so conditioning on $\{O_i = O_j = O_k = 1\}$ removes the MCAR factor $\eta$ completely.
+  \item Consider a proximity-ligation assay such as Pore-C, Tri-C, or MC-4C in which restriction fragment $j$ has $d_{\mathrm{end}} \ge 1$ free sticky ends, with $d_{\mathrm{end}} = 2$ for a double-stranded cut. Assume fragment $j$ ligates directly and uniformly without replacement to $\min(d_{\mathrm{end}}, D_j)$ distinct neighbors in its contact neighborhood $N_j(\bfr)$ of degree $D_j = |N_j(\bfr)|$. For any two distinct eligible neighbors $i, k \in N_j(\bfr)$ on a conformation with $D_j > d_{\mathrm{end}}$,
+  \[
+    \bP(\lig_{ij} \cap \lig_{jk} \mid \bfr) = \frac{1 - 1/d_{\mathrm{end}}}{1 - 1/D_j}\,\bP(\lig_{ij}\mid\bfr)\,\bP(\lig_{jk}\mid\bfr) < \bP(\lig_{ij}\mid\bfr)\,\bP(\lig_{jk}\mid\bfr).
+  \]
+  On a regular-degree benchmark with $D_j \equiv D \ge 3$ and $d_{\mathrm{end}} = 2$, direct sticky-end competition lowers cooperativity by the factor $\frac{D}{2(D-1)} \in (\frac{1}{2}, \frac{3}{4}]$. The bound covers direct ligation only, not general multi-bridge concatemers (Open Question~\ref{oq:porec}). Single-cell 3D imaging without ligation (Oligopaint/DNA-MERFISH) has no sticky-end cap ($d_{\mathrm{end}} = \infty$), and split-pool barcoding (SPRITE) avoids pairwise sticky-end ceilings as well.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~(1), write out the observed probabilities. Each flank efficiency $\eta_{i_r}$ appears once in the numerator and once in the denominator, so it cancels:
+\[
+  \frac{\tilde P_{j;i_1,\dots,i_k}}{\prod_{r=1}^k \tilde P_{j i_r}}
+  = \frac{\eta_j \big(\prod_{r=1}^k \eta_{i_r}\big) P_{j;i_1,\dots,i_k}}{\prod_{r=1}^k (\eta_j \eta_{i_r} P_{j i_r})}
+  = \eta_j^{-(k-1)} \cQ_{j;i_1,\dots,i_k} \ge \cQ_{j;i_1,\dots,i_k}.
+\]
+For~(2), fragment $j$ picks $d_{\mathrm{end}}$ distinct neighbors uniformly without replacement from its $D_j$ eligible contacts. Counting subsets gives
+\[
+  \bP(\lig_{ij} \cap \lig_{jk} \mid \bfr) = \frac{\binom{D_j - 2}{d_{\mathrm{end}} - 2}}{\binom{D_j}{d_{\mathrm{end}}}} = \frac{d_{\mathrm{end}}(d_{\mathrm{end}} - 1)}{D_j(D_j - 1)}, \qquad \bP(\lig_{ij} \mid \bfr) = \frac{d_{\mathrm{end}}}{D_j}.
+\]
+Dividing the joint probability by $(d_{\mathrm{end}}/D_j)^2$ leaves $(1 - 1/d_{\mathrm{end}}) / (1 - 1/D_j)$, and this is strictly less than $1$ because $D_j > d_{\mathrm{end}}$.
+\end{proof}
+
+\subsection{3D Contact Polytope Packing Bounds, 3-Way KL, and L\"owner Bond-Deletion Monotonicity}
+
+Define the 3D unit-ball contact polytope
+\[
+  \cU_3(N) := \conv\bigl\{(\bfone_{\{\|\bfr_i - \bfr_j\|_2 \le R_c\}})_{1\le i<j\le N} : \bfr_1, \dots, \bfr_N \in \bR^3\bigr\} \subset [0, 1]^{\binom{N}{2}}.
+\]
+
+\begin{theorem}[3D geometric packing, 3-way KL, and perturbation--response breaking]\label{thm:loewner}
+\mbox{}
+\begin{enumerate}
+  \item Every realizable 3D chromatin ensemble $P \in \cU_3(N)$ satisfies the linear inequality
+  \[
+    \sum_{i \in S} P_{0i} - \sum_{\{i,j\}\subset S} P_{ij} \le 12 \qquad \forall\, 0 \in [N],\; S \subseteq [N]\setminus\{0\},
+  \]
+  where $\tau_3 = 12$ is the 3D kissing number. Because the star $K_{1,13}$ attains $13 > 12$, this separates $\cU_3(N) \subsetneq [0, 1]^{\binom{N}{2}}$ for every $N \ge 14$. It also gives $\cU_3(14) \subsetneq \cU_{13}(14)$, since $\bfr_0 = \bfzero$ and $\bfr_i = \bfe_i \in \bR^{13}$ realize $K_{1,13}$ at $R_c = 1$ with neighbor distance $\sqrt{2} > 1$. Moreover, if a subset $I \subseteq [N]\setminus\{0\}$ satisfies $P_{0i} > 0$ for all $i \in I$ and $P_{ij} = 0$ for all $i \neq j$ in $I$, then any mixture of $K$ deterministic 3D conformations realizing $P$ must have $K \ge \lceil |I|/12\rceil$.
+  \item For any ensemble $\mu \ll \mu_0$ with $\DKL(\mu\|\mu_0) < \infty$, pairwise map $P \in \relint\cP(\mu_0)$, and unique equilibrium twin $p_{J^*}$ from Theorem~\ref{thm:blindness},
+  \[
+    \inf_{p_J \in \cE_{\mathrm{pair}}(\mu_0)} \DKL(\mu \| p_J) = \DKL(\mu \| p_{J^*}) \ge \sup_{i,j,k} \dKL\!\Big(P_{j;ik}^\mu \,\Big\|\, P_{j;ik}^{p_{J^*}}\Big).
+  \]
+  \item \begin{enumerate}
+    \item Let $\bfr \sim \mathcal{N}(\bfzero, \Sigma \otimes I_d)$ be a centered isotropic Gaussian polymer with symmetric precision matrix $K \succeq 0$, nullspace $\ker K = \spanop(\bfone)$, and $\Sigma = K^+$ on $\bfone^\perp$. Weakening or removing any set of attractive harmonic springs sets $K' = K + \Delta K$, where $\Delta K = -\sum_m \kappa_m (\bfe_{a_m} - \bfe_{b_m})(\bfe_{a_m} - \bfe_{b_m})^\top \preceq 0$ ($\kappa_m \ge 0$) preserves $\ker K' = \spanop(\bfone)$ and $K'|_{\bfone^\perp} \succ 0$. By L\"owner operator anti-monotonicity~\cite{Loe34}, $\Sigma'|_{\bfone^\perp} = (K'|_{\bfone^\perp})^{-1} \succeq (K|_{\bfone^\perp})^{-1} = \Sigma|_{\bfone^\perp}$, so
+    \[
+      \sigma_{uv}'^2 \ge \sigma_{uv}^2 \qquad \text{and} \qquad P_{uv}' \le P_{uv} \qquad \text{for every pair }(u, v)\text{ at fixed cutoff } R_c.
+    \]
+    Hence any statistically significant contact gain ($P_{uv}' > P_{uv}$) rules out fixed-cutoff attractive harmonic bond deletion ($\Delta K \preceq 0$ on $\bfone^\perp$) in every centered isotropic Gaussian polymer.
+    \item For a deleted anchor $a \in [N]$, write $\cS_a := \{\delta J \in \bR^m : \delta J_{uv} = 0 \text{ whenever } a \notin \{u, v\}\}$ for the space of coupling perturbations incident to $a$ (of dimension at most $N - 1$). In any equilibrium Boltzmann polymer $p_J \in \cE_{\mathrm{pair}}(\mu_0)$, varying only couplings in $\cS_a$ confines the first-order contact response $\delta P = \Cov_{p_J}(C)\delta J$ to the subspace $\Cov_{p_J}(C)\cS_a$.
+  \end{enumerate}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~(1), it is enough to treat one deterministic conformation, since the ensemble inequality then follows by taking expectations. Fix such a conformation with $\bfr_0 = \bfzero$ and $R_c = 1$, and let $A := \{i \in S : \|\bfr_i\|_2 \le 1\}$ be the loci in contact with $\bfr_0$. Delete one endpoint from each contact edge inside $A$. What remains is an independent set $U \subseteq A$ with
+\[
+  |U| \ge \sum_{i\in S} C_{0i} - \sum_{\{i,j\}\subset S} C_{ij}.
+\]
+We claim that $|U| \le 12$. This is clear if $|U| \le 1$, so suppose $|U| \ge 2$. No point $i \in U$ can sit at $\bfzero$, because any second point $j \in U$ satisfies $\|\bfr_j\|_2 \le 1$ and $\|\bfr_j - \bfr_i\|_2 > 1$. Now take distinct $i, j \in U$, so that $0 < r_i, r_j \le 1$ and $\|\bfr_i - \bfr_j\|_2 > 1$. If $\cos\theta_{ij} \ge \frac{1}{2}$, the law of cosines would give
+\[
+  \|\bfr_i - \bfr_j\|_2^2 \le r_i^2 + r_j^2 - r_i r_j \le \max(r_i, r_j)^2 \le 1,
+\]
+which is impossible. Hence $\cos\theta_{ij} < \frac{1}{2}$. Projecting $U$ radially onto $S^2$ therefore places every pair at angular separation strictly greater than $\pi/3$, and the kissing-number bound~\cite{SVW53} gives $|U| \le \tau_3 = 12$. For the last claim, cover $I = \bigcup_{a=1}^K A_a$ by the contact sets of the $K$ conformations. Points of $I$ never touch one another, so each $A_a$ holds at most $12$ of them, and $K \ge \lceil |I|/12\rceil$.
+
+Part~(2) combines Theorem~\ref{thm:blindness}(2) with the data processing inequality. For~(3a), weakening or removing attractive springs can only lower the restricted precision matrix: $0 \prec K'|_{\bfone^\perp} \preceq K|_{\bfone^\perp}$. By L\"owner anti-monotonicity~\cite{Loe34}, inversion reverses this order:
+\[
+  (K'|_{\bfone^\perp})^{-1} \succeq (K|_{\bfone^\perp})^{-1}.
+\]
+Testing both sides against $\bfe_u - \bfe_v \in \bfone^\perp$ yields $\sigma_{uv}'^2 \ge \sigma_{uv}^2$, and therefore $P_{uv}' = F_{\chi_d^2}(R_c^2/\sigma_{uv}'^2) \le P_{uv}$. Part~(3b) is just the exponential-family identity $\nabla_J \bE_{p_J}[C] = \Cov_{p_J}(C)$.
+\end{proof}
+
+\section{Fixed-Family Inference, Minimax Complexity, and Numerical Verification}\label{sec:inference}
+
+\begin{theorem}[Pointwise influence-function inference, block bootstrap, and continuous-space minimax rates]\label{thm:minimax}
+Given $M$ i.i.d.\ chromosome-trace conformations in $(\bR^3)^N$ (restricting triplet $(i, j, k)$ to the $M_{ijk}$ traces in which all three loci are detected under MCAR):
+\begin{enumerate}
+  \item \emph{(Fixed-family pointwise asymptotics and whole-chromosome-trace block bootstrap)} For fixed $N$, fixed positive joint detection probability $\bP(O_i = O_j = O_k = 1) > 0$ (so $M_{ijk} \to \infty$ a.s.\ as $M \to \infty$), and fixed interior probabilities $P_{ij}, P_{jk}, P_{j;ik} > 0$, as $M \to \infty$,
+  \[
+    \sqrt{M_{ijk}}\big(\log\hat\cQ_{j;ik} - \log\cQ_{j;ik}\big) \xrightarrow{\ d\ } \mathcal{N}(0,\, \sigma_{j;ik}^2), \qquad \sigma_{j;ik}^2 := \Var\!\left(\frac{C_{ij}C_{jk}}{P_{j;ik}} - \frac{C_{ij}}{P_{ij}} - \frac{C_{jk}}{P_{jk}}\right),
+  \]
+  and identically in linear form $\hat D_{j;ik} = \hat P_{j;ik} - \hat P_{ij}\hat P_{jk}$. Because $\cQ_{j;ik} \ge 1 \iff \OR(C_{ij}, C_{jk}) \ge 1$ and the noncentral hypergeometric law has monotone likelihood ratio in $\OR$, the one-sided hypergeometric Fisher's exact test on the $2 \times 2$ table $(C_{ij}, C_{jk})$ provides exact finite-sample $p$-values for $H_0 : \cQ_{j;ik} \ge 1$ under i.i.d.\ trace sampling. For fixed $N$, resampling whole chromosome traces with replacement is consistent for the joint asymptotic law of $(\log\hat\cQ, \log\hat\cQ - \log\cQ^{\mathrm{Gauss}}(\hat P))$ across all $T \le N\binom{N-1}{2}$ overlapping triplets at any fixed interior $\psi_d$-realizable $P$ with $|\rho| < 1$, and Benjamini--Yekutieli (BY) controls FDR on any pre-specified triplet family under arbitrary dependence across tests.
+  \item \emph{(Sharp minimax sample complexity on full continuous 3D conformations)} Fix marginal margin $p_0 \in (0, \frac{1}{4}]$ and separation $\Delta \in (0, \frac{1}{2}]$. Testing the composite null $\cH_0$ of all centered Gaussian polymers and radial scale mixtures ($\cQ \ge 1$) against alternatives $\cH_1(\Delta)$ having $P_{ij}, P_{jk} \in [p_0, 1 - p_0]$ and $\cQ_{j;ik} \le 1 - \Delta$ from $M$ i.i.d.\ full 3D coordinate observations requires minimax sample count
+  \[
+    M^*_{\mathrm{single}}(p_0, \Delta) = \Theta_{p_0}(\Delta^{-2}), \qquad M^*_{\mathrm{scan}}(p_0, K, \Delta) = \Theta_{p_0}\!\big((\log K)\,\Delta^{-2}\big)
+  \]
+  for a single known triplet and for an unknown violating triplet among $K \ge 2$ locus-disjoint triplets, respectively.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Part~(1) follows from the multivariate delta method applied to $g(x,y,z) = \log z - \log x - \log y$ and the functional delta method for the empirical bootstrap of i.i.d.\ whole-chromosome-trace vectors~\cite{VW96}. Since $F_{\chi_d^2}^{-1}$ and $P_{j;ik}^{\mathrm{Gauss}}$ are smooth on $|\rho| < 1$, the bootstrap map is Hadamard differentiable at every interior realizable point.
+
+For~(2), the upper bounds are routine: Hoeffding's inequality handles a single triplet, and a union bound over the $K$ triplets handles the scan. The matching lower bounds take more care, because the alternatives must be laws on continuous 3D coordinates and not merely on contact tables. Start from an isotropic centered 3D Gaussian null law $\bP_0 \in \cH_0$ with $\rho = 0$ and $P_{ij} = P_{jk} = p \in [p_0, \frac{1}{4}]$. Its four contact strata $\{(C_{ij}, C_{jk}) = (a,b)\}_{a,b\in\{0,1\}}$ have positive probabilities
+\[
+  q_{11} = p^2, \qquad q_{10} = q_{01} = p(1-p), \qquad q_{00} = (1-p)^2.
+\]
+To build the alternative, we reweight these strata. Define the four-component conditional-Gaussian mixture
+\[
+  \bP_\Delta(\cdot) := \sum_{a,b \in \{0,1\}} p_{ab}(\Delta)\,\bP_0(\cdot \mid C_{ij}=a,\, C_{jk}=b)
+\]
+with weights
+\[
+  p_{11}(\Delta) = (1-\Delta)p^2, \qquad p_{10}(\Delta) = p_{01}(\Delta) = p - (1-\Delta)p^2, \qquad p_{00}(\Delta) = 1 - 2p + (1-\Delta)p^2.
+\]
+All four weights stay strictly positive for $p \le \frac{1}{4}$ and $\Delta \le \frac{1}{2}$. The mixture keeps both marginals equal to $p$, and its cooperativity is exactly $1 - \Delta$. Then $\bP_\Delta \in \cH_1(\Delta)$ is absolutely continuous with respect to $\bP_0$ on $(\bR^3)^3$, with piecewise-constant Radon--Nikodym derivative $p_{C_{ij}(\bfr), C_{jk}(\bfr)}(\Delta) / q_{C_{ij}(\bfr), C_{jk}(\bfr)}$. A direct computation gives its single-trace $\chi^2$-divergence:
+\[
+  \chi^2(\bP_\Delta \| \bP_0) = \sum_{a,b} \frac{(p_{ab}(\Delta) - q_{ab})^2}{q_{ab}} = \frac{\Delta^2 p^2}{(1-p)^2}.
+\]
+Over $M$ independent traces, tensorization gives
+\[
+  \chi^2(\bP_\Delta^{\otimes M} \| \bP_0^{\otimes M}) = \bigl(1 + \chi^2(\bP_\Delta\|\bP_0)\bigr)^M - 1,
+\]
+and this stays below $\frac{1}{4}$ as long as $M < \frac{(1-p)^2}{p^2}\log(5/4)\,\Delta^{-2}$. Since $\dTV(P, Q) \le \frac{1}{2}\sqrt{\chi^2(P\|Q)} < \frac{1}{4}$, Le Cam's two-point bound gives $M^*_{\mathrm{single}} = \Omega_{p_0}(\Delta^{-2})$.
+
+For the scan over $K$ blocks, hide the alternative in one unknown block $r \in \{1,\dots,K\}$, the same block for all $M$ traces:
+\[
+  \bP_{\Delta, r} := \bP_0^{\otimes (r-1)} \otimes \bP_\Delta \otimes \bP_0^{\otimes (K-r)}.
+\]
+Then average over $r$ to form $\bar{\bP}_\Delta^{(M)} := \frac{1}{K}\sum_{r=1}^K \bP_{\Delta, r}^{\otimes M}$. In the second moment of the likelihood ratio, each cross-term with $r \neq s$ involves two different blocks, and block independence makes it equal to $1$. What survives is Ingster's second-moment identity:
+\[
+  \chi^2\!\left(\bar{\bP}_\Delta^{(M)} \,\Big\|\, (\bP_0^{\otimes K})^{\otimes M}\right) = \frac{1}{K}\Big[\big(1 + \chi^2(\bP_\Delta\|\bP_0)\big)^M - 1\Big] \le \frac{1}{K}\left[\exp\!\left(M\,\frac{\Delta^2 p^2}{(1-p)^2}\right) - 1\right].
+\]
+If $M < \frac{(1-p)^2}{p^2}\log(1 + K/4)\,\Delta^{-2}$, the right-hand side is strictly below $\frac{1}{4}$. Then $\dTV < \frac{1}{4}$, and the minimax sum of Type~I and Type~II errors exceeds $\frac{3}{4}$. It remains to compare $\log(1 + K/4)$ with $\log K$. The elementary identity $(1 + K/4)^2 - K = (1 - K/4)^2 \ge 0$ gives
+\[
+  \log\!\left(1 + \frac{K}{4}\right) \ge \frac{1}{2}\log K \qquad \text{for every integer } K \ge 2
+\]
+with equality at $K = 4$. Hence $M^*_{\mathrm{scan}} = \Omega_{p_0}((\log K)\Delta^{-2})$.
+\end{proof}
+
+\subsection{Independent Dual-Codebase Numerical Verification of \texorpdfstring{Theorems~\ref{thm:blindness}--\ref{thm:minimax}}{Theorems 1--6}}
+
+Two independent numerical implementations checked Theorems~\ref{thm:blindness}--\ref{thm:minimax}, each under both Reference LAPACK and OpenBLAS. The largest cross-BLAS discrepancy was $6.54 \times 10^{-11}$ for the primary code and at most $6.66 \times 10^{-10}$ over all deterministic checks of the second code. The checks also include an orthonormal Helmert contrast-basis test ($\lambda_{\min}^\perp = +0.5$ on an equilateral $D_{ij} = 1$ matrix) and five negative-control tamper tests.
+
+For Theorem~\ref{thm:royen}(3), noncentral-$\chi_3^2$ and integrated heat-kernel derivatives agreed to $8.33 \times 10^{-17}$ (primary) and $5.32 \times 10^{-14}$ (independent). The $d = 1$ closed-form derivative matched finite differences to $8.94 \times 10^{-11}$. The exact 2D integral for 3D cliques agreed with Monte Carlo on both test instances ($0.163748$ vs.\ $0.163613$ over $2 \times 10^6$ draws, $0.52\sigma$; $0.112178$ vs.\ $0.111456$ over $2.5 \times 10^5$ draws). Anisotropic, repulsive-spring, and bimodal scale-mixture Gaussians gave $\cQ = 1.8298 > 1$, whereas the tethered non-centered example gave $0.6663$ against the exact limit $2/3$ ($0.4993$ at finite-$\varepsilon$ geometry $\pm 1.2$, $R_c = 1.5$, $\sigma = 0.8$).
+
+In Theorem~\ref{thm:edm}, the two codes agreed to 10 digits on the 3D $P = 0.5$ triangle bound ($0.1016230421$), with IFF reconstruction error $3.33 \times 10^{-16}$ at rank $7$ ($N = 10$) and $1.42 \times 10^{-14}$ at full rank ($N = 12$). Pairwise contact matching for Theorems~\ref{thm:blindness} and~\ref{thm:loewner}(2) reached $5.61 \times 10^{-15}$ in the second code (Csisz\'ar Pythagorean residual $2.31 \times 10^{-14}$) and $8.03 \times 10^{-12}$ in the primary code (Pythagorean residual $7.00 \times 10^{-12}$, $57.40\times$ three-way separation).
+
+Across $100$ random centered precision matrices, L\"owner monotonicity (Theorem~\ref{thm:loewner}(3a)) held with $\max(P' - P) = 4.0 \times 10^{-15}$ and $-5.78 \times 10^{-5}$ in the two implementations. By contrast, removing a CTCF stall site in an active 1D loop-extrusion model increased cross-boundary contact from $0.0000$ to $0.0372$. For Theorem~\ref{thm:dropout}(1), we simulated independent Bernoulli($\eta_i$) dropout at $\eta_j = 0.65$. The simulated inflation factor $\tilde\cQ/\cQ$ was $1.5337$ (independent) and $1.5755$ (primary), against $1/\eta_j = 1.5385$, and complete-case conditioning removed the bias. For direct sticky-end competition ($d_{\mathrm{end}} = 2$), simulations matched $D/(2(D-1))$ within $0.0029$ and $0.0035$ across the two implementations. In Theorem~\ref{thm:minimax}, influence-function variance matched $20{,}000$ Monte Carlo replicates within $0.26\%$ and $0.044\%$, and the Le Cam $\chi^2$-divergence agreed to $4.34 \times 10^{-19}$ and $2.17 \times 10^{-18}$ across the two implementations.
+
+\section{Empirical Discovery Across Human Single-Cell 3D Chromatin Atlases}\label{sec:atlas}
+
+We ran these zero-parameter tests on two public human single-cell 3D chromatin tracing atlases. Bintu et al.~\cite{Bin18} profiled four human cell lines (HCT116, IMR90, K562, A549) along with acute 6-hour auxin-inducible RAD21 cohesin degradation (\texttt{+Auxin}) at $30\ \mathrm{kb}$ resolution. Su et al.~\cite{Su20} used sequential hybridization in IMR90 cells across whole chromosome 21 and the chromosome 2 p-arm. Throughout Sections~\ref{subsec:cohesin}--\ref{subsec:loewner-emp}, segment indices follow the 1-indexed convention ($\text{segs } 1\text{--}83$) of Bintu et al.~\cite{Bin18} (origin hg38 \texttt{chr21:34.628~Mb} in $30\ \mathrm{kb}$ steps). Two independent pipelines analyzed the data. The first works on stride-2 triplets. It combines a whole-chromosome-trace block bootstrap ($B = 300/400$) with the influence-function inference of Theorem~\ref{thm:minimax}(1), and its EDM test uses the plug-in Helmert contrast basis with $B_{\mathrm{null}} = 100$. The second is exhaustive at stride 1. It pairs exact Fisher tests with a $B = 100$ block bootstrap, and its EDM test uses $B_{\mathrm{null}} = 50$. Neither pipeline includes $\psi_3$-infeasible triplets ($|\rho_{\mathrm{raw}}| \ge 1$) in its Gaussian-manifold summaries.
+
+\paragraph{Sampling-unit disclosure.} Both public tracing repositories index individual homologous chromosome traces, and neither releases parent nucleus or cell identifiers. The empirical Fisher $p$-values, BY-FDR counts, and trace-level block-bootstrap confidence intervals in Sections~\ref{subsec:cohesin}--\ref{subsec:replication} are therefore trace-level quantities. They are conditional on MCAR detection and on independence across traces (Section~\ref{sec:discussion}).
+
+\subsection{Synthetic Controls and the Acute Cohesin Switch in Human HCT116}\label{subsec:cohesin}
+
+Table~\ref{tab:hct116} separates confirmatory unfiltered trace-level exact Fisher/BY scans (testing all $262{,}440$ pre-specified non-adjacent triplets with $|i - j|, |j - k| \ge 2$ and $M_{ijk} \ge 200$, with zero data-dependent filtering on empirical $P_{ij}, P_{jk}$) from exploratory $[0.03, 0.97]$-filtered scans and exploratory plug-in EDM diagnostics at physical cutoff $R_c = 250\ \mathrm{nm}$.
+
+\begin{table}[t!]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.4pt}
+\renewcommand{\arraystretch}{1.18}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X r r r c c c c r}
+\toprule
+\textbf{Condition / Control} & \textbf{Traces} & \textbf{Triplets} & \textbf{$\psi_3$} & \textbf{EDM $p$} & \textbf{Unfilt} & \textbf{Filt} & \textbf{Sub-Iso-G} & \textbf{$\med\log$} \\
+(\texttt{chr21:34.6--37.1~Mb}) & & (Filt / Str-2) & Viol & ($\lambda_{\min}^\perp$) & BH/BY & BH/BY & ($z_{\mathrm{G}}<-3$/BH) & ($\cQ/\cQ^{\mathrm{G}}$) \\
+\midrule
+Matched Iso.\ 3D Gauss Ctrl & 11,631 & 226,816 / 31,348 & 0 & 0.752 & --- & 0/0 & 0.015\% / 0.00\% & $-0.0008$ \\
+Bimodal Scale-Mixture Ctrl & 11,631 & 262,052 / --- & 0 & --- & --- & 0/0 & 0.000\% / --- & $+0.2589$ \\
+Real Human WT (\texttt{-Auxin}) & 11,631 & 238,215$^\dagger$ / 32,489 & 12 & 0.0099--0.020 & 397/189 & 405/195 & 8.185\% / 33.20\% & $-0.0780$ \\
+Acute 6h RAD21 (\texttt{+Auxin}) & 9,526 & 248,587 / 33,358 & 0 & 1.000 & 8/7 & 8/7 & 0.035\% / 0.17\% & $+0.0681$ \\
+Interior WT (segs 3--81) & 11,631 & 208,204 / 27,934 & --- & --- & 102/9$^\ddagger$ & 114/10 & 8.593\% / --- & $-0.0797$ \\
+Interior \texttt{+Auxin} (3--81) & 9,526 & 215,713 / 28,680 & --- & --- & 2/2$^\ddagger$ & 2/2 & 0.024\% / --- & $+0.0619$ \\
+\bottomrule
+\end{tabularx}
+\vspace{4pt}
+\caption{Unfiltered trace-level Royen tests, pairwise $\psi_3$-EDM checks, and sub-isotropic-Gaussian summaries on human HCT116 \texttt{chr21:34.6--37.1~Mb} ($R_c = 250\ \mathrm{nm}$~\cite{Bin18}) and matched synthetic controls. Plug-in EDM $p$-values range from $0.0099$ ($B_{\mathrm{null}}=100$) to $0.0196$ ($B_{\mathrm{null}}=50$). $^\dagger$Excludes $13$ of $238{,}228$ hinge-oriented wedges with $|\rho_{\mathrm{raw}}| \ge 1$ on triplet-complete masks. $^\ddagger$Unfiltered interior scan over all $225{,}302$ non-adjacent triplets in segments $3\text{--}81$. Across shared feasible stride-2 triplets, median $\log(\cQ/\cQ^{\mathrm{Gauss}})$ moves from $-0.0700$ (95\% CI $[-0.0791, -0.0593]$) in WT to $+0.0594$ ($[+0.0508, +0.0702]$) under \texttt{+Auxin} ($400/400$ whole-chromosome-trace bootstrap resamples strictly positive).}
+\label{tab:hct116}
+\end{table}
+
+\emph{Exact complete-case mask reconciliation.} Because the full $83 \times 83$ contact matrix uses pairwise-complete masks ($O_i = O_j = 1$) whereas open-wedge scans use triplet-complete masks ($O_i = O_j = O_k = 1$), their exclusion counts differ slightly:
+\begin{itemize}
+  \item On the pairwise-complete $83 \times 83$ WT HCT116 matrix at $R_c = 250\ \mathrm{nm}$, all $12$ unordered $\psi_3$-triangle violations split into $9$ adjacent-segment triples ($|j - k| = 1$, pairing each segment in $\{27, 33, 35, 41, 43, 44, 45, 46, 47\}$ with $\{82, 83\}$) and $3$ non-adjacent triples ($\{46, 83, 79\}$, $\{46, 83, 80\}$, $\{46, 83, 81\}$), collapsing to $0$ under \texttt{+Auxin}.
+  \item On the triplet-complete exhaustive stride-1 WT scan ($238{,}228$ hinge-oriented non-adjacent wedges in $[0.03, 0.97]$), exactly $13$ hinge-oriented wedges violate $|\rho_{\mathrm{raw}}| \ge 1$ and are excluded from Gaussian-manifold summaries, leaving $238{,}215$ feasible triplets: all $3$ hinge orientations on the $3$ non-adjacent violating triples ($9$ hinge-oriented wedges, including top Royen triplet $\mathrm{seg}(46, 83, 81)$ at $\rho_{\mathrm{raw}} = -1.1384$), plus $4$ non-adjacent hinge orientations ($j \in \{44, 45, 46, 47\}$) opposite $\{82, 83\}$ whose triplet-complete marginals cross $|\rho_{\mathrm{raw}}| > 1$. Under \texttt{+Auxin} ($248{,}587$ tested) and across all even stride-2 ($0, 2, \dots, 82$) scans at $250\ \mathrm{nm}$, zero triplets are excluded.
+\end{itemize}
+
+\paragraph{Matched synthetic controls.} Drawing $11{,}631$ synthetic chromosome traces with the empirical missingness mask from the nearest-PSD isotropic 3D Gaussian ($\hat\Sigma_{\mathrm{proj}}$) or a bimodal compaction scale mixture ($\xi \in \{0.72, 1.28\}$) produced zero $\psi_3$-triangle violations, zero Fisher BH/BY Royen rejections, and zero trace-level block-bootstrap BH wedge rejections ($0.000\%\text{--}0.015\%$ at $z_{\mathrm{G}} < -3$).
+
+\paragraph{Wild-type Royen violations and pairwise $\psi_3$-EDM failures.} The confirmatory unfiltered trace-level exact Fisher scan of wild-type HCT116 \texttt{chr21:34.6--37.1~Mb} finds $397$ BH / $189$ BY ($q < 0.05$) Royen violations. The exploratory filtered scans find $405$ BH / $195$ BY, the stride-2 bootstrap/influence pipeline finds $118$ BH / $62$ BY, and the unfiltered stride-2 scan finds $86$ BH / $56$ BY across $34{,}440$ triplets. On the full pairwise contact matrix, $12$ triplets violate the $\psi_3$-triangle inequality ($\text{null max} = 0$, exploratory plug-in $\lambda_{\min}^\perp$ EDM $z = -3.06$ to $-3.43$, $p = 0.0099\text{--}0.0196$; at $150\ \mathrm{nm}$, $120$ vs.\ $\text{null max} = 73$, $p = 0.0099$). Relative to the isotropic Gaussian 3-way manifold, $33.20\%$ of open wedges and $35.88\%$ of 3-way cliques fall below prediction at BH $q < 0.05$, with median $\log(P_{ijk}/P_{ijk}^{\mathrm{Gauss}}) = -0.1288$. Violating triplets are enriched for middle-hinge ordering ($i < j < k$: $46.6\%$ vs.\ $34.4\%$ background) and for hinges within $90\ \mathrm{kb}$ of empirical WT TAD boundaries ($35.41, 36.10, 36.40\ \mathrm{Mb}$: $40.7\%$ vs.\ $27.2\%$ background).
+
+\paragraph{Cohesin-depletion collapse and sign flip.} Upon 6-hour RAD21 degradation, confirmatory unfiltered Royen violations fall $49.6$-fold in BH ($397 \to 8$) and $27.0$-fold in BY ($189 \to 7$), with unfiltered stride-2 counts falling from $86 \to 7$ BH and $56 \to 4$ BY. Exploratory sub-isotropic-Gaussian open-wedge excess decreases $195$-fold ($33.20\% \to 0.17\%$; $231$-fold at $z_{\mathrm{G}} < -3$), 3-way clique excess decreases $399$-fold ($35.88\% \to 0.09\%$), and all $12$ pairwise $\psi_3$-triangle violations disappear (plug-in EDM $p = 1.000$), accompanied by a sign reversal of median $\log(\cQ/\cQ^{\mathrm{Gauss}})$ (Figure~\ref{fig:cohesin-switch}). Across $31{,}989$ shared feasible stride-2 triplets, $B = 400$ uncentered whole-chromosome-trace block-bootstrap resamples yield WT $-0.0700$ ($95\%$ CI $[-0.0791, -0.0593]$) and \texttt{+Auxin} $+0.0594$ ($[+0.0508, +0.0702]$), with difference $\Delta = +0.1293 \pm 0.0072$ ($95\%$ CI $[+0.1156, +0.1427]$, positive in $400/400$ resamples; paired median shift $+0.1411$, $[+0.1245, +0.1568]$). Here uncentered group-wise bootstrap intervals quantify trace-level estimation precision under the stated sampling assumptions rather than providing a null-calibrated $p$-value, and the fixed-triplet proof of Theorem~\ref{thm:minimax}(1) applies to fixed triplets rather than to an adaptively filtered median.
+
+\paragraph{Endpoint concentration and interior robustness.} Of the $189$ confirmatory WT BY rejections, $158$ ($84\%$) and all $12$ $\psi_3$-triangle violations hinge on boundary segment $83$ (\texttt{chr21:37.06--37.09~Mb}, $95.8\%$ detection), with top triplet $\mathrm{seg}(46, 83, 81)$ ($\cQ = 0.519$, $p_{\mathrm{Fisher}} = 2.53 \times 10^{-90}$, $q_{\mathrm{BY}} = 7.82 \times 10^{-84}$). On interior segments alone ($\text{segs } 3\text{--}81$, $225{,}302$ unfiltered triplets), WT shows $102$ BH / $9$ BY confirmatory Fisher rejections versus $2$ BH / $2$ BY in \texttt{+Auxin} ($114$ BH / $10$ BY $\to 2 / 2$ exploratory filtered; $32 \to 3$ stride-2 bootstrap BH; $364$-fold drop at $z_{\mathrm{G}} < -3$), led near TAD boundaries by $\mathrm{seg}(31, 29, 54)$ ($q_{\mathrm{BY}} = 9.74 \times 10^{-6}$) and $\mathrm{seg}(27, 29, 53)$ ($\cQ = 0.8555$, $z = -6.537$, $q_{\mathrm{BY}} = 2.48 \times 10^{-5}$). Across $40$ interior contact tests, the mean marginal detection shift was $+0.0063$ ($\max |\Delta| = 0.0245$).
+
+\subsection{Direct Empirical Falsification of Attractive Harmonic Bond Deletion}\label{subsec:loewner-emp}
+
+By Theorem~\ref{thm:loewner}(3a), deleting or weakening attractive harmonic bonds at fixed cutoff $R_c$ satisfies $P_{uv}' \le P_{uv}$ for every pair $(u, v)$. One-sided two-proportion asymptotic Wald tests comparing wild-type (\texttt{-Auxin}) and cohesin-depleted (\texttt{+Auxin}) traces check this prediction directly (Figure~\ref{fig:loewner}(a)).
+
+\begin{figure}[t!]
+\centering
+\includegraphics[width=0.94\textwidth]{figures/fig3_loewner_perturbation.pdf}
+\caption{Perturbation tests of harmonic bond deletion (Theorem~\ref{thm:loewner}(3a)) and 3D soft-core polymers. (a)~Five strongest gaining distal pairs in HCT116 \texttt{chr21:34.6--37.1~Mb} ($R_c = 250\ \mathrm{nm}$~\cite{Bin18}) after 6-hour RAD21 loss ($34$ unpooled / $35$ pooled Wald-BH pairs; top pair $\mathrm{seg}(37, 75)$ at $+137\%$, unpooled $z = +13.62$). (b)~Cross-boundary shifts $\Delta P$ across distal pairs ($i \in 20\text{--}37$, $j \in 45\text{--}62$) in Brownian dynamics ($4{,}096 \times 83$ monomers): deleting CTCF stall site $41$ (\texttt{B3b}) raises contact ($+0.0831$ mean, $+0.1345$ corner), while zeroing anchor rows $40\text{--}42$ in the equilibrium twin (\texttt{B3c}) lowers both mean ($-0.0016$) and corner ($-0.0200$) contacts.}
+\label{fig:loewner}
+\end{figure}
+
+In HCT116 \texttt{chr21:34.6--37.1~Mb} ($R_c = 250\ \mathrm{nm}$, $3{,}321$ non-adjacent pairs tested), $2{,}331$ pairs lose contact under one-sided BH testing after cohesin depletion, while $34$ (unpooled Wald-BH) or $35$ (pooled Wald-BH) distal pairs gain contact ($16$ unpooled / $18$ pooled Wald-BY, $q < 0.05$). Pair $\mathrm{seg}(37, 75)$ (\texttt{chr21:35.708--36.848~Mb}, $1.14\ \mathrm{Mb}$ span) increases from $P_{\mathrm{WT}} = 0.03570$ to $P_{\mathrm{Auxin}} = 0.08449$ ($+137\%$, $z = +14.27$ pooled / $+13.62$ unpooled, Wald-BY $q = 4.47 \times 10^{-38}$), and $\mathrm{seg}(1, 77)$ ($2.28\ \mathrm{Mb}$) also increases ($z = +5.90$, Wald-BY $q = 1.74 \times 10^{-5}$). These distal gains persist at $R_c = 200, 250, 300, 400\ \mathrm{nm}$ and appear again in \texttt{chr21:28--30~Mb} ($27$ unpooled Wald-BH / $1$ Wald-BY at $250\ \mathrm{nm}$, led by $\mathrm{seg}(28, 41)$ rising from $0.06223$ to $0.09658$, $z = +5.18$ unpooled / $+4.62$ pooled, $q_{\mathrm{BY}} = 1.87 \times 10^{-3}$; $48$ BH / $5$ BY at $300\ \mathrm{nm}$). By Theorem~\ref{thm:loewner}(3a), no fixed-cutoff attractive harmonic bond deletion in a centered isotropic Gaussian polymer can produce positive $\Delta P_{uv}$, though Gaussian models that also change non-bond parameters or contact cutoffs are not excluded.
+
+\subsection{Multi-Cell-Type Atlas and Cross-Chromosome Replication}\label{subsec:replication}
+
+The remaining Bintu et al.~\cite{Bin18} cell lines (Figure~\ref{fig:atlas-md}(a)) and the independent Su et al.~\cite{Su20} atlas confirm both two-sided discrimination and cross-chromosome generality.
+
+\paragraph{Compartment-rich \texttt{28--30~Mb} and \texttt{18--20~Mb} loci~\cite{Bin18} ($R_c = 250\ \mathrm{nm}$).} Both WT and \texttt{+Auxin} HCT116 \texttt{28--30~Mb} display strong super-Gaussian hub synergy, with zero Fisher Royen rejections. Stride-2 median $\log(\cQ/\cQ^{\mathrm{Gauss}})$ is $+0.270$ in WT and $+0.203$ in \texttt{+Auxin} (all-triplet $+0.239$ and $+0.182$; $+0.667$ at $150\ \mathrm{nm}$), with $66.8\%$ and $69.9\%$ exploratory super-Gaussian cliques. IMR90 \texttt{18--20~Mb} ($17.9\%$ super-Gaussian cliques) and A549 \texttt{28--30~Mb} ($10.6\%$) show the same positive direction. K562 \texttt{28--30~Mb} ($13{,}997$ traces) combines $47.4\%$ super-Gaussian cliques with a positive exploratory plug-in EDM negative-eigenvalue fraction excess ($z = +4.6$ at $250\ \mathrm{nm}$, where positive $z$ marks a heavier negative-eigenvalue tail than the matched Gaussian null). IMR90 \texttt{28--30~Mb} shows weak two-sided mixing (median $\log(\cQ/\cQ^{\mathrm{Gauss}}) = -0.024$).
+
+\paragraph{Confirmatory unfiltered cross-assay replication~\cite{Su20}.} All three Su et al.\ IMR90 datasets were tested with zero empirical-margin filtering ($|i-j|, |j-k| \ge 2$, $M_{ijk} \ge 200$):
+\begin{enumerate}
+  \item IMR90 \texttt{chr21:34.6--37.1~Mb} ($50\ \mathrm{kb}$, $7{,}591$ traces, $54{,}144$ unfiltered triplets, $R_c = 250\ \mathrm{nm}$): $22$ BH / $13$ BY ($q < 0.05$, $\min p = 1.47 \times 10^{-20}$) confirmatory exact Fisher Royen violations ($32$ BH / $21$ BY exploratory filtered).
+  \item IMR90 whole chromosome 21 ($33\ \mathrm{Mb}$, $66$ loci, $129{,}024$ unfiltered triplets, $7{,}591$ traces): $13$ $\psi_3$-triangle violations at $350\ \mathrm{nm}$, plus $194$ BH / $116$ BY ($500\ \mathrm{nm}$, $\min p = 3.16 \times 10^{-17}$) and $241$ BH / $191$ BY ($750\ \mathrm{nm}$, $\min p = 3.26 \times 10^{-26}$) confirmatory exact Fisher Royen violations.
+  \item Human chromosome 2 p-arm ($4{,}848$ traces, $99.78\%$ detection, $0\text{--}89\ \mathrm{Mb}$ across all $357$ loci at $250\ \mathrm{kb}$ spacing, $22{,}306{,}425$ unfiltered triplets): $573$ BH / $340$ BY ($q < 0.05$, $\min p = 8.88 \times 10^{-58}$) at $350\ \mathrm{nm}$, rising to $6{,}305$ BH / $3{,}177$ BY ($q < 0.05$, $\min p = 3.39 \times 10^{-103}$) at $500\ \mathrm{nm}$. Excluding $38$ out-of-cone triplets ($|\rho_{\mathrm{raw}}| \ge 1$) among $1{,}608{,}088$ stride-2 triplets at $500\ \mathrm{nm}$ yields a feasible-only median $\log(\cQ/\cQ^{\mathrm{Gauss}}) = -0.0175$ (the exploratory $[0.03, 0.97]$-filtered all-triplet scan gives $6{,}242$ BH / $3{,}245$ BY across $13{,}028{,}365$ triplets after excluding $337$ out-of-cone triplets).
+\end{enumerate}
+
+\section{Three-Dimensional Soft-Core Polymer Brownian Dynamics}\label{sec:md}
+
+\subsection{Backbone Model, Active Extrusion, and Equilibrium Twin}
+
+The simulations separate three effects on a controlled polymer matched to Bintu \texttt{chr21:34.6--37.1~Mb}: bare steric fiber exclusion, active loop extrusion, and pairwise equilibrium attractions. We simulated $B = 4{,}096$ parallel independent chains of $N = 83$ monomers at contact radius $R_c = 1.65$ under overdamped Brownian dynamics,
+\[
+  \bfr(t+\Delta t) = \bfr(t) + \Delta t\,\bfF(\bfr) + \sqrt{2\Delta t}\,\bfeta, \qquad \Delta t = 0.006,
+\]
+with forces clamped at $\pm 80$. The shared backbone combines harmonic nearest-neighbor springs ($k_{\mathrm{bond}} = 15.0$, rest length $b_0 = 1.0$), second-neighbor bending stiffness ($k_{\mathrm{bend}} = 0.4$), weak spherical confinement ($k_{\mathrm{conf}} = 0.015$), and soft-quartic steric repulsion
+\[
+  U_{\mathrm{ev}}(r) = \varepsilon_{\mathrm{ev}}\!\left(1 - \frac{r}{\sigma_{\mathrm{ev}}}\right)^4 \bfone_{r < \sigma_{\mathrm{ev}}}, \qquad \varepsilon_{\mathrm{ev}} = 2.5, \quad \sigma_{\mathrm{ev}} = 0.90.
+\]
+Runs \texttt{B2a} and \texttt{B3b} add active loop extrusion. Each chain carries $M_{\mathrm{coh}} = 5$ stochastic bidirectional cohesin rings with harmonic loop springs ($k_{\mathrm{loop}} = 12.0$), loading rate $p_{\mathrm{load}} = 0.08$, and unloading rate $p_{\mathrm{unload}} = 0.04$. Cohesins block one another, and CTCF sites at monomers $\{6, 20, 41, 62, 76\}$ stall them in both directions ($p_{\mathrm{stall}} = 0.94$). Extrusion runs for $220$ rounds of $10$ MD steps each.
+
+The equilibrium twin \texttt{B3a} is only approximately pairwise-matched. It uses the same soft-quartic backbone together with smooth Gaussian pair potentials
+\[
+  U_{\mathrm{pair}}(r_{ij}) = -J_{ij}\exp(-r_{ij}^2/R_c^2) \qquad (|i - j| \ge 2,\; J_{ij} \in [-3.5, 4.5]),
+\]
+whose couplings are fitted to the active contact matrix $P_{\mathrm{act}}$. The fit ran for $45$ rounds of $55$ MD steps with step sizes $2.2, 1.2, 0.6$, and the couplings were updated by
+\[
+  J_{ij} \longleftarrow J_{ij} + \eta_t (P_{\mathrm{act}, ij} - P_{\mathrm{cur}, ij}).
+\]
+The chains then relaxed for $400$ MD steps. This hard-contact update is a heuristic, not the exact relative-entropy gradient of the smooth potential. Even so, it reached $\RMSE = 0.00762$ and $\max|\Delta P| = 0.0315$ across all $3{,}403$ pairs.
+
+For anchor perturbations (\texttt{B3b} vs.\ \texttt{B3c}), cloned chains were branched directly from the equilibrated ensembles. In \texttt{B3b}, CTCF stall site $41$ was removed from \texttt{B2a} clones and simulated for $180$ rounds $\times 10$ steps. In \texttt{B3c}, rows and columns $\{40, 41, 42\}$ of the fitted matrix $J$ were set to zero in \texttt{B3a} clones and relaxed for $1{,}000$ MD steps. Because the backbone is non-Gaussian and relaxation is finite-time, these runs compare model-native anchor deletions rather than testing the Gaussian statement of Theorem~\ref{thm:loewner}(3a). With $B = 4{,}096$ paired chains, the worst-case standard error on any pair difference is at most $1/\sqrt{4096} = 0.015625$.
+
+\begin{table}[t!]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4.0pt}
+\renewcommand{\arraystretch}{1.18}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X r r r r r r}
+\toprule
+\textbf{3D Soft-Core Polymer Simulation} ($B = 4{,}096$, $N = 83$, $R_c = 1.65$) & \textbf{Triplets} & \textbf{$\psi_3$ Viol} & \textbf{Royen $z<-3$} & \textbf{Sub-G $z_{\mathrm{G}}<-3$} & \textbf{Sup-G $z_{\mathrm{G}}>+3$} & \textbf{$\med\log(\cQ/\cQ^{\mathrm{G}})$} \\
+\midrule
+\texttt{B1a}: Bare zero-attraction soft-quartic chain & 9,885 & 82 & 105 (36.82\%) & 2.07\% & 0.00\% & $-0.0824$ \\
+\texttt{B1b}: Unmatched block-attraction equilibrium TAD chain & 21,957 & 4,214 & 31 (30.20\%) & 37.61\% & 0.00\% & $-0.0204$ \\
+\texttt{B2a}: Active cohesin loop extrusion ON (WT TADs) & 34,440 & 0 & 21 (10.52\%) & 0.96\% & 0.01\% & $-0.0413$ \\
+\texttt{B2b}: Bare cohesin depletion (zero-compartment soft-core) & 34,360 & 23 & 26 (21.93\%) & 1.92\% & 0.00\% & $-0.0914$ \\
+\texttt{B3a}: Approx.\ pairwise-matched eq.\ twin ($\RMSE = 0.0076$) & 34,440 & 1 & 0 (1.05\%) & 0.00\% & 5.86\% & $+0.0788$ \\
+\texttt{B3b}: Active cohesin + CTCF stall-site $41$ deleted & 34,440 & 0 & 1 (3.46\%) & 0.35\% & 0.01\% & $-0.0304$ \\
+\texttt{B3c}: Equilibrium twin + coupling rows $40\text{--}42$ zeroed & 34,440 & 1 & 0 (1.93\%) & 0.02\% & 2.11\% & $+0.0476$ \\
+\bottomrule
+\end{tabularx}
+\vspace{4pt}
+\caption{Results across all seven controlled 3D soft-core Brownian-dynamics conditions. Parentheses in the Royen column report empirical $\mathrm{frac}(\cQ < 1)$ across feasible triplets (note differing feasible triplet denominators $9{,}885$ in \texttt{B1a} and $21{,}957$ in \texttt{B1b} vs.\ $34{,}360$ in \texttt{B2b} and $34{,}440$ in \texttt{B2a}, \texttt{B3a}--\texttt{B3c}).}
+\label{tab:md}
+\end{table}
+
+\subsection{Cooperativity and Anchor-Deletion Outcomes}
+
+Table~\ref{tab:md} and Figures~\ref{fig:atlas-md}(b)--\ref{fig:loewner}(b) compare all seven controlled polymer ensembles. Start with the chains that have no cohesin at all. Bare soft-quartic repulsion already yields $105$ Royen $z < -3$ triplets in \texttt{B1a} (median $-0.0824$) and $26$ in \texttt{B2b} (median $-0.0914$). So negative cooperativity rules out centered Gaussian polymers and radial scale mixtures by Theorem~\ref{thm:royen}, but it does not by itself point to loop extrusion: steric repulsion alone can produce $\cQ < 1$.
+
+Pairwise attractions push the other way. In \texttt{B3a}, smooth pairwise attractions are fitted to the active TAD contact map on the same soft-quartic backbone ($\RMSE = 0.00762$). Compared with the extruding chain \texttt{B2a}, the $z < -3$ Royen violations drop from $21$ to $0$, the fraction of $\cQ < 1$ triplets falls from $10.52\%$ to $1.05\%$, and median $\log(\cQ/\cQ^{\mathrm{Gauss}})$ moves from $-0.0413$ to $+0.0788$. The unmatched block-attraction ensemble \texttt{B1b}, by contrast, keeps $31$ violations across $21{,}957$ feasible triplets. In human cells, cohesin loss moves the median from $-0.0700$ to $+0.0594$. This positive shift is consistent with the unmasking of equilibrium A/B compartment attractions.
+
+Anchor deletions affect the two kinds of model differently. Consider the distal flanking pairs with $i \in 20\text{--}37$ and $j \in 45\text{--}62$, all outside $\{40, 41, 42\}$. Deleting CTCF stall site $41$ in \texttt{B3b} raises the mean cross-boundary contact by $+0.0831$ and the corner contact at $(20, 62)$ by $+0.1345$; the paired-chain worst-case standard error is at most $0.015625$. The same deletion cuts the Royen $z < -3$ count from $21$ to $1$. Zeroing rows $40\text{--}42$ of the fitted couplings in \texttt{B3c} instead gives a mean shift of $-0.0016$ and a corner shift of $-0.0200$. A few pairs still show small positive shifts, up to $\max \Delta P_{\mathrm{cross}} = +0.0225$. This can happen because the soft-core polymer is non-Gaussian and so lies outside Theorem~\ref{thm:loewner}(3a).
+
+\section{Discussion}\label{sec:discussion}
+
+\subsection{Sampling Assumptions and Mechanistic Interpretation}
+
+The bounds in Sections~\ref{sec:theory}--\ref{sec:inference} rest on four classical tools: exponential-family duality~\cite{Csi75,WJ08}, Royen's Gaussian correlation inequality~\cite{Roy14,LM17,ENT18}, Schoenberg's Euclidean distance matrix theorem~\cite{Sch35}, and L\"owner anti-monotonicity~\cite{Loe34}. The bounds apply directly to 3D chromatin data. They also bear on Gaussian polymer inversion models (HIPPS~\cite{ST21}, DIMES~\cite{ST23}, HLM~\cite{LZH21}, AMC~\cite{Kum26}), on equilibrium MiChroM models~\cite{ZW15,DP16}, on Gaussian active-to-passive mappings~\cite{Goy23}, and on multi-contact chromosome assays~\cite{Bin18,Su20,Tak21,Tak25,Qui18,Des22,Oud18,Bea23,WYG24,Kar25}.
+
+Every empirical $p$-value and bootstrap interval in Section~\ref{sec:atlas} assumes MCAR or marginal locus detection, and independence across traces. The $40$-test marginal check gave a mean shift of $+0.0063$. A marginal check cannot rule out detection that depends jointly on the contacts, though. Here is a simple example. Take two independent fair contacts at hinge $j$, and suppose $j$ is detected with probability $0.1$ when the two contacts agree and with probability $0.9$ when they disagree. Marginal detection rates stay flat, but complete-case $\cQ$ drops from $1$ to $1/5$. A second caveat is that neither Bintu et al.~\cite{Bin18} nor Su et al.~\cite{Su20} releases parent nucleus or cell identifiers. Any correlation between the two homologous chromosomes of a diploid nucleus would make the trace-level Fisher $p$-values and BY-FDR counts mildly anti-conservative, and only nucleus-indexed traces can test for it.
+
+\subsection{Excluded Volume, Conditioning, and Assay Differences}
+
+In \texttt{B1a} and \texttt{B2b}, soft-quartic steric exclusion produces $\cQ < 1$ with no cohesin at all. An observed $\cQ < 1$ therefore rules out centered Gaussian polymers and radial scale mixtures by Theorem~\ref{thm:royen}, but it is compatible with steric repulsion, with loop extrusion, or with both. In human HCT116 cells, 6-hour RAD21 depletion cuts unfiltered Royen violations by $98\%$, from $397$ to $8$. It also cuts sub-isotropic-Gaussian open-wedge deficits by $99.5\%$, from $33.20\%$ to $0.17\%$. Such a drop tracks cohesin-dependent folding rather than static lamina tethering of the kind in Theorem~\ref{thm:royen}(4). In the controlled polymer simulations, bare cohesin loss without compartment attractions (\texttt{B2b}) keeps cooperativity negative (median $-0.0914$), whereas deleting CTCF stall site~$41$ (\texttt{B3b}) raises median $\log(\cQ/\cQ^{\mathrm{Gauss}})$ from $-0.0413$ to $-0.0304$ and adding fitted pairwise attractions (\texttt{B3a}) flips it strongly positive to $+0.0788$. In human cells, cohesin depletion removes extruded loops and may unmask equilibrium A/B compartment attractions~\cite{Rao17}; the tracing data alone do not partition how much of the net upward shift comes from each.
+
+Conditioning can also mislead. If a centered Gaussian control is conditioned on narrow radius-of-gyration quartiles, mild shell anti-correlation appears. Without such conditioning, both the isotropic Gaussian and the bimodal scale-mixture controls give zero rejections, as Theorem~\ref{thm:royen}(2) predicts. Finally, assays differ. For proximity-ligation assays such as Pore-C and Tri-C, Theorem~\ref{thm:dropout}(2) gives a direct sticky-end factor $(1 - 1/d_{\mathrm{end}})/(1 - 1/D_j)$ at $d_{\mathrm{end}} = 2$. Oligopaint and DNA-MERFISH imaging use no ligation, so $d_{\mathrm{end}} = \infty$ and there is no sticky-end cap.
+
+\subsection{Open Problems}
+
+\needspace{4\baselineskip}
+\begin{openquestion}[Anisotropic Gaussian stability bounds]
+Theorem~\ref{thm:royen}(3) fixes the 3-way manifold for jointly isotropic Gaussian polymers. How far can anisotropic Gaussian covariances ($\Sigma_{\mathrm{diff}}$ with non-scalar $3 \times 3$ blocks) expand the achievable $(\cQ_{j;ik}, P_{ijk})$ region above $\cQ_{j;ik} \ge 1$, and what is the minimax sample complexity for testing the full anisotropic centered Gaussian family?
+\end{openquestion}
+
+\needspace{4\baselineskip}
+\begin{openquestion}[3D self-avoiding polymer contact polytope]
+Theorem~\ref{thm:loewner}(1) separates $\cU_3(N)$ from $[0,1]^{\binom{N}{2}}$ for all $N \ge 14$ via the kissing number $\tau_3 = 12$. What is the supremum of $E_{\mathrm{neg}}(P) = \sum_{\lambda_r < 0}|\lambda_r(G(P))| / \sum_r |\lambda_r(G(P))|$ over 3D self-avoiding polymers with unit backbone bonds and bounded interior contacts, and which multi-loop conformations achieve it?
+\end{openquestion}
+
+\needspace{4\baselineskip}
+\begin{openquestion}[Sticky-end deconvolution in Pore-C concatemers]\label{oq:porec}
+Theorem~\ref{thm:dropout}(2) bounds direct-ligation suppression for a restriction fragment with $d_{\mathrm{end}} = 2$ sticky ends. In multi-fragment Pore-C concatemers, where loci $i$ and $k$ co-occur with anchor $j$ via direct ligation at $j$ or via bridge fragments in a connected spatial cluster, can spanning-tree ligation kinetics be inverted to build a dropout- and sticky-end-calibrated Royen test from bulk Pore-C reads?
+\end{openquestion}
+
+\needspace{4\baselineskip}
+\begin{openquestion}[Realizability and L\"owner tests for sequence-to-contact neural models]
+Sequence-to-contact models predict wild-type Hi-C or Micro-C maps, and the effect of in-silico CTCF-motif deletions, across megabase human loci~\cite{Avs26}. Do the predicted maps pass the $\psi_3$-EDM realizability test of Theorem~\ref{thm:edm}? After a CTCF deletion, do they show the cross-boundary contact gains that Theorem~\ref{thm:loewner}(3a) excludes for fixed-cutoff attractive bond deletion in centered isotropic Gaussian polymers? The answers would show whether neural architectures learn non-Gaussian loop-extrusion behavior.
+\end{openquestion}
+
+\needspace{5\baselineskip}
+\section*{Data and Code Availability}
+Public single-cell 3D human chromatin tracing data are available at \url{https://github.com/BogdanBintu/ChromatinImaging} for Bintu et al.~\cite{Bin18} and at \url{https://zenodo.org/records/3928890} for Su et al.~\cite{Su20}. The companion replay archive contains both independent theorem verification suites, both human-atlas pipelines, complete-case mask reconciliation outputs, the 3D soft-core Brownian-dynamics code, and summary data tables.
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and/or steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini.
+
+{\footnotesize
+\begin{thebibliography}{32}
+\setlength{\itemsep}{1pt plus 0.2pt}
+
+\bibitem{Avs26}
+\v{Z}.~Avsec et al., \emph{Advancing regulatory variant effect prediction with AlphaGenome}, Nature \textbf{649} (2026), 1206--1218.
+
+\bibitem{Bea23}
+R.~A.~Beagrie et al., \emph{Multiplex-GAM: genome-wide identification of chromatin contacts yields insights overlooked by Hi-C}, Nat.\ Methods \textbf{20} (2023), 1037--1047.
+
+\bibitem{Bin18}
+B.~Bintu et al., \emph{Super-resolution chromatin tracing reveals domains and cooperative interactions in single cells}, Science \textbf{362} (2018), eaau1783.
+
+\bibitem{Csi75}
+I.~Csisz\'ar, \emph{$I$-divergence geometry of probability distributions and minimization problems}, Ann.\ Probab.\ \textbf{3} (1975), 146--158.
+
+\bibitem{Des22}
+A.~S.~Deshpande et al., \emph{Identifying synergistic high-order 3D chromatin conformations from genome-scale nanopore concatemers}, Nat.\ Biotechnol.\ \textbf{40} (2022), 1488--1499.
+
+\bibitem{DP16}
+M.~Di~Pierro, B.~Zhang, E.~L.~Aiden, P.~G.~Wolynes, and J.~N.~Onuchic, \emph{Transferable model for chromosome architecture}, Proc.\ Natl.\ Acad.\ Sci.\ USA \textbf{113} (2016), 12168--12173.
+
+\bibitem{ENT18}
+A.~Eskenazis, P.~Nayar, and T.~Tkocz, \emph{Gaussian mixtures: entropy and geometric inequalities}, Ann.\ Probab.\ \textbf{46} (2018), 2908--2945.
+
+\bibitem{Fud16}
+G.~Fudenberg et al., \emph{Formation of chromosomal domains by loop extrusion}, Cell Reports \textbf{15} (2016), 2038--2049.
+
+\bibitem{GMM16}
+A.~Goloborodko, J.~F.~Marko, and L.~A.~Mirny, \emph{Chromosome compaction by active loop extrusion}, Biophys.\ J.\ \textbf{110} (2016), 2162--2168.
+
+\bibitem{Goy23}
+A.~Goychuk, D.~Kannan, A.~K.~Chakraborty, and M.~Kardar, \emph{Polymer folding through active processes recreates features of genome organization}, Proc.\ Natl.\ Acad.\ Sci.\ USA \textbf{120} (2023), e2221726120.
+
+\bibitem{Kar25}
+M.~A.~Karpinska et al., \emph{CTCF depletion decouples enhancer-mediated gene activation from chromatin hub formation}, Nat.\ Struct.\ Mol.\ Biol.\ \textbf{32} (2025), 1268--1281.
+
+\bibitem{Kum26}
+K.~Kumari, S.~Shin, G.~Shi, K.~S.~Metz~Reed, T.~Misteli, and D.~Thirumalai, \emph{Connecting multiway enhancer--promoter interactions to changes in gene expression in cancer}, bioRxiv, \href{https://doi.org/10.64898/2026.04.25.720760}{doi:10.64898/2026.04.25.720760} (2026).
+
+\bibitem{LM17}
+R.~Lata\l{}a and D.~Matlak, \emph{Royen's proof of the Gaussian correlation inequality}, in Geometric Aspects of Functional Analysis, Lecture Notes in Math.\ \textbf{2169}, Springer (2017), 265--275.
+
+\bibitem{LA09}
+E.~Lieberman-Aiden et al., \emph{Comprehensive mapping of long-range interactions reveals folding principles of the human genome}, Science \textbf{326} (2009), 289--293.
+
+\bibitem{LZH21}
+L.~Liu, B.~Zhang, and C.~Hyeon, \emph{Extracting multi-way chromatin contacts from Hi-C data}, PLoS Comput.\ Biol.\ \textbf{17} (2021), e1009669.
+
+\bibitem{Loe34}
+K.~L\"owner, \emph{\"Uber monotone Matrixfunktionen}, Math.\ Z.\ \textbf{38} (1934), 177--216.
+
+\bibitem{Oud18}
+A.~M.~Oudelaar et al., \emph{Single-allele chromatin interactions identify regulatory hubs in dynamic compartmentalized domains}, Nat.\ Genet.\ \textbf{50} (2018), 1744--1751.
+
+\bibitem{Qui18}
+S.~A.~Quinodoz et al., \emph{Higher-order inter-chromosomal hubs shape 3D genome organization in the nucleus}, Cell \textbf{174} (2018), 744--757.
+
+\bibitem{Rao17}
+S.~S.~P.~Rao et al., \emph{Cohesin loss eliminates all loop domains}, Cell \textbf{171} (2017), 305--320.
+
+\bibitem{Roy14}
+T.~Royen, \emph{A simple proof of the Gaussian correlation conjecture extended to some multivariate gamma distributions}, Far East J.\ Theor.\ Stat.\ \textbf{48} (2014), 139--145.
+
+\bibitem{Sch35}
+I.~J.~Schoenberg, \emph{Remarks to Maurice Fr\'echet's article ``Sur la d\'efinition axiomatique d'une classe d'espaces distanc\'es vectoriellement applicable sur l'espace de Hilbert''}, Ann.\ of Math.\ \textbf{36} (1935), 724--732.
+
+\bibitem{SVW53}
+K.~Sch\"utte and B.~L.~van~der~Waerden, \emph{Das Problem der dreizehn Kugeln}, Math.\ Ann.\ \textbf{125} (1953), 325--334.
+
+\bibitem{ST21}
+G.~Shi and D.~Thirumalai, \emph{From Hi-C contact map to three-dimensional organization of interphase human chromosomes}, Phys.\ Rev.\ X \textbf{11} (2021), 011051.
+
+\bibitem{ST23}
+G.~Shi and D.~Thirumalai, \emph{A maximum-entropy model to predict 3D structural ensembles of chromatin from pairwise distances}, Nat.\ Commun.\ \textbf{14} (2023), 1150.
+
+\bibitem{SST25}
+G.~Shi, S.~Shin, and D.~Thirumalai, \emph{Static three-dimensional structures determine fast dynamics between distal loci pairs in interphase chromosomes}, Sci.\ Adv.\ \textbf{11} (2025), eadx1763.
+
+\bibitem{Su20}
+J.-H.~Su, P.~Zheng, S.~S.~Kinrot, B.~Bintu, and X.~Zhuang, \emph{Genome-scale imaging of the 3D organization and transcriptional activity of chromatin}, Cell \textbf{182} (2020), 1641--1659.
+
+\bibitem{Tak21}
+Y.~Takei et al., \emph{Integrated spatial genomics reveals global architecture of single nuclei}, Nature \textbf{590} (2021), 344--350.
+
+\bibitem{Tak25}
+Y.~Takei et al., \emph{Spatial multi-omics reveals cell-type-specific nuclear compartments}, Nature \textbf{641} (2025), 1037--1047.
+
+\bibitem{VW96}
+A.~W.~van~der~Vaart and J.~A.~Wellner, \emph{Weak Convergence and Empirical Processes}, Springer, New York (1996).
+
+\bibitem{WJ08}
+M.~J.~Wainwright and M.~I.~Jordan, \emph{Graphical models, exponential families, and variational inference}, Found.\ Trends Mach.\ Learn.\ \textbf{1} (2008), 1--305.
+
+\bibitem{WYG24}
+W.~Wang, Y.~Ye, and L.~Gao, \emph{Statistical modeling and significance estimation of multi-way chromatin contacts}, Brief.\ Bioinform.\ \textbf{25} (2024), bbae341.
+
+\bibitem{ZW15}
+B.~Zhang and P.~G.~Wolynes, \emph{Topology, structures, and energy landscapes of human chromosomes}, Proc.\ Natl.\ Acad.\ Sci.\ USA \textbf{112} (2015), 6062--6067.
+
+\end{thebibliography}
+}
+\end{document}
