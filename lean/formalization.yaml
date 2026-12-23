@@ -1,0 +1,645 @@
+version: v0.4
+project:
+  name: >-
+    Three-way chromatin cooperativity: bounds for Gaussian polymers, and tests
+  description: >-
+    Sixty-six compared theorems on contact probabilities of N random points in R^d, d >= 1, a model
+    for contacts between the loci of a chromosome. Two loci are in contact if their distance is at
+    most a positive cutoff. The cooperativity of a triplet is the probability that one locus touches
+    both others, divided by the product of the two pair probabilities, which are positive. (Theorem
+    1) For a reference probability measure and measurable contact functions with values in [0,1],
+    every contact map in the relative interior of the realizable maps belongs to exactly one law of
+    the exponential family with pair interactions. Among all absolutely continuous laws with this
+    map it is the only one of smallest relative entropy. (Theorem 2) If the vector of the
+    differences of the positions is centered Gaussian, also with a singular covariance or times an
+    independent positive random scale, the cooperativity is at least 1. The proof includes the
+    Gaussian correlation inequality of Royen. For isotropic Gaussian polymers with pair
+    probabilities in (0,1), the three pair probabilities of a triplet determine the probabilities of
+    the open wedge and of the clique, with integral formulas (for the clique in dimension 3), and
+    for the wedge derivatives and strict monotonicity in the absolute value of the correlation.
+    (Theorem 3) Numbers in (0,1) are the pair probabilities of an isotropic Gaussian polymer if and
+    only if a matrix of chi-squared quantiles is positive semidefinite. If this matrix is estimated
+    from M independent cells, if all pair probabilities lie strictly between a fixed epsilon_0 and 1
+    - epsilon_0, and if the frequencies are clipped at a level between M^(-k) and epsilon_0, then
+    for large M every entry has a bias of at most C/M and a noise of order at most M^(-1/2). The
+    constants depend on the law. For one polymer of three loci, and positive clipping levels that
+    tend to 0, the smallest eigenvalue of the estimate is negative with probability at least 1/4 for
+    all large M. (Theorem 4) If loci are lost independently of each other and of the conformation,
+    and each is detected with positive probability, the measured cooperativity is the true one
+    divided by the detection probability of the middle locus. A ligation with two free ends, which
+    choose two of the neighbours uniformly without replacement, multiplies it by D/(2(D-1)) if the
+    middle locus always has D >= 3 neighbours. (Theorem 5) In dimension 3 the contact probabilities
+    satisfy a packing inequality. It rests on the kissing number: at most 12 points of the unit
+    sphere have pairwise distances of at least 1. This is proved too, after Musin, with files
+    adapted from the formalization by Marek Wrzos. For a law of finite divergence that has the same
+    contact map as a member of the family, the smallest relative entropy to the family is at least
+    the binary divergence between this law and that member for every event. Weaker attractive
+    springs do not raise a contact probability of an isotropic Gaussian polymer, as long as the
+    network stays stable. In the exponential family the derivative of the contact map in the
+    couplings is the covariance matrix of the contacts. So changes of the couplings at one locus
+    move the map, to first order, only within the image of the space of these changes. This space
+    has dimension at most N - 1 if the contacts belong to different pairs of distinct loci. (Theorem
+    6) For independent and identically distributed traces whose detection flags are independent of
+    the conformation: limit laws of the estimated cooperativity, if the wedge and pair probabilities
+    are positive and all three loci are detected with positive probability; consistency of the
+    bootstrap over whole traces, if also the pair probabilities are below 1 and |rho| < 1; valid
+    p-values of Fisher's exact test for every sample size; and the procedure of Benjamini and
+    Yekutieli for every finite family of triplets. The least number of observations for a test whose
+    two error probabilities add up to at most gamma, 0 < gamma < 1, is of the order Delta^(-2) for
+    one triplet and log(K) Delta^(-2) for K >= 2 triplets without common loci. Here the
+    cooperativity of the alternative is at most 1 - Delta, Delta in (0,1/2], and its two pair
+    probabilities lie in [p_0, 1 - p_0], p_0 in (0,1/4]. Also compared are the remark after Theorem
+    1, an example of a polymer that is not centered and has a cooperativity below 1 (Theorem 2 (4)),
+    a triangle bound for the pair probabilities of three loci (Theorem 3 (2)) and an example of
+    selective detection (Section 6.1).
+  authors: [Dave Goel]
+  license: Apache-2.0
+  responsible_maintainers: [Dave Goel]
+classification:
+  arxiv: [math.PR, math.ST, q-bio.BM]
+  msc2020: [60E15, 62G10, 62F40, 92C40]
+sources:
+- title: "Cohesin Depletion Flips Three-Way Chromatin Cooperativity from Negative to Positive"
+  authors: [Dave Goel]
+  id: "10.5281/zenodo.25325213"
+  type: paper
+  location: https://doi.org/10.5281/zenodo.25325213
+  relationship: formalizes
+  note: >-
+    Preprint; this DOI stands for all versions. Section, theorem and equation numbers are those of
+    version 1 (doi:10.5281/zenodo.25325214). The formalization covers Theorems 1 to 6, the remark
+    after Theorem 1 and the example of Section 6.1; status.scope names what is left out.
+related_formalizations:
+- id: https://github.com/david44hello/paper_three-way-chromatin-cooperativity/tree/9011b046d30b610c1e39730bf8b2cf7171a7d25f/lean
+  relationship: builds-on
+  note: >-
+    The Lean files published with version 1 of the same paper. They prove Theorems 1, 4 and 5, parts
+    of Theorems 2 and 3, and the Gaussian correlation inequality. The present library contains them
+    and adds the three-way manifold of Theorem 2 (3), the rates of Theorem 3 (3), the kissing number
+    and Theorem 6.
+- id: https://github.com/Pendzoncymisio/kissing-number-lean/tree/2e403b0d1afe84f41a90cb77d926bc31666a8972
+  relationship: builds-on
+  note: >-
+    The kissing number of three-dimensional space is twelve, by Marek Wrzos, Apache License 2.0. The
+    upper bound of this library, which follows Musin's proof, was adapted for the files in
+    ChromatinGCI/Proofs/Kissing. The certificates for the polynomial inequalities are the same sums of
+    squares, with a new proof that Lean's kernel computes as one identity each.
+prover:
+  name: Lean
+  version: v4.35.0
+dependencies:
+- name: mathlib
+  version: v4.35.0
+artifacts:
+  lean_root: .
+  lean_toolchain: lean-toolchain
+  lakefile: lakefile.toml
+  lake_manifest: lake-manifest.json
+  challenge_module: RegistryChallenge
+  solution_module: RegistrySolution
+  comparator_config: comparator.json
+  verification_script: scripts/check.sh
+  readme: README.md
+  reading_guide: WHAT_TO_READ.md
+  claim_map: CLAIM_MAP.tsv
+  axiom_probe: PrintAxioms.lean
+  frozen_manifest: FROZEN_STATEMENTS_SHA256SUMS
+summary:
+  title: >-
+    Three-way chromatin cooperativity: bounds for Gaussian polymers, and tests
+  abstract: >-
+    Machine-checked proofs that centered Gaussian polymers, also with an independent random scale,
+    have a cooperativity of at least 1 for every triplet of loci with positive pair probabilities,
+    with the Gaussian correlation inequality.
+    The exact three-way probabilities of isotropic Gaussian polymers, a criterion for their pair
+    probabilities, and the effects of independent loss and of ligation. Limit laws, bootstrap, exact
+    tests, false discovery rate and minimax sample counts for the detection of a triplet with a
+    cooperativity below 1.
+status:
+  scope: >-
+    The sixty-six compared theorems state Theorems 1 to 6, the remark after Theorem 1 and the
+    example of Section 6.1. No step of the paper and no published result is a hypothesis.
+    RegistryChallenge.lean has sixty-six open proofs, one for each compared theorem. No other file
+    has open proofs. Not formalized: the remarks that named network models of chromatin are Gaussian
+    polymers of this kind, the remark on ergodic dynamics after Theorem 1, the variant of Theorem 3
+    (3) in which frequencies are dropped and the sentence on the center of resampling, the remarks
+    on assays in Theorem 4, all numerical checks, data and simulations, and the open problems.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+  - method: agent
+    models: [Claude, Gemini, ChatGPT]
+    tool_setup: "Written with the help of AI: Claude, Gemini and ChatGPT wrote the Lean files."
+fidelity:
+  divergences: >-
+    The clipping level in Theorem 3 (3) is also bounded from above by epsilon_0, and the constants
+    depend on the law of the cells. In Theorem 6 (1) the traces are drawn together with their
+    detection flags, the limit variance of the linear form is stated explicitly, the equivalence
+    with the odds ratio asks for positive cells off the diagonal, and a theorem says when the
+    estimators are defined. In Theorem 6 (2) the error level gamma is explicit, and the lower bounds
+    hold already for alternatives with a density. The sentence of Theorem 3 (3) on negative
+    eigenvalues is a theorem with an example. WHAT_TO_READ.md lists all places where a statement or
+    a proof differs from the paper.
+review:
+  status: agent-reviewed
+  reviewers: [Claude]
+  notes: "Claude compared each Lean statement in this entry with the paper. Lean's kernel and lake comparator checked the proofs."
+alignment:
+  statements:
+  - source: "Section 2.1 (the quantile)"
+    lean: ChromatinGCI.chiSq_quantile_existsUnique
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      For d >= 1 and p in (0,1) the equation F(q) = p for the chi-squared distribution function has
+      exactly one positive solution.
+  - source: "Section 2.1 (the quantile function)"
+    lean: ChromatinGCI.chiSq_quantile_function
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      For d >= 1 the quantile function of the definitions, an infimum, is this solution for every p
+      in (0,1). Outside of (0,1) its value has no meaning, and no result depends on it.
+  - source: "Section 2.1 (the density)"
+    lean: ChromatinGCI.chiSq_density
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      For d >= 1 and x >= 0 the usual formula of the chi-squared density, integrated from 0 to x,
+      gives the distribution function of the squared norm of a standard Gaussian vector.
+  - source: "Theorem 1 (1)"
+    lean: ChromatinGCI.thm1_1_unique_twin
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      For every contact map in the relative interior of the realizable set, any probability space
+      and any measurable contact vector with values in [0,1]^m. WHAT_TO_READ.md says how the proof
+      differs from the paper.
+  - source: "Theorem 1 (2) (identity)"
+    lean: ChromatinGCI.thm1_2_pythagoras
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      Csiszar's identity for every law with the given contact map and finite divergence from the
+      reference law, and every member of the family. Proved here, not cited.
+  - source: "Theorem 1 (2) (minimizer)"
+    lean: ChromatinGCI.thm1_2_unique_minimizer
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      The equilibrium twin has finite divergence from the reference law and is the only minimizer
+      among all absolutely continuous laws with this contact map, those of infinite divergence
+      included.
+  - source: "Remark after Theorem 1 (example)"
+    lean: ChromatinGCI.remark1_boundary_example
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      One contact and the uniform law on the unit interval. The contact set is closed, has positive
+      measure and has empty interior. The law conditioned on its complement charges every open set
+      that meets (0,1), but its contact map 0 is realizable and not in the relative interior.
+  - source: "Remark after Theorem 1 (equivalent laws)"
+    lean: ChromatinGCI.remark1_mutual_ac_relint
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      If the law and the reference law are absolutely continuous with respect to each other, the
+      contact map is in the relative interior.
+  - source: "Remark after Theorem 1 (V = 0)"
+    lean: ChromatinGCI.remark1_V_trivial
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      If the tangent space is zero, every contact is almost surely constant and the coupling vector
+      0 gives the contact map.
+  - source: "Theorem 2 (1) (Gaussian correlation inequality)"
+    lean: ChromatinGCI.thm2_1_gaussian_correlation
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      Royen's inequality for every centered Gaussian measure on R^n, singular ones included, and all
+      nonempty closed symmetric convex sets. The paper cites it; it is proved here.
+  - source: "Theorem 2 (1)"
+    lean: ChromatinGCI.thm2_1_partition
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      The difference vector is centered Gaussian. Any finite family of nonempty closed convex
+      symmetric contact sets and any partition of it.
+  - source: "Theorem 2 (1) (triplets)"
+    lean: ChromatinGCI.thm2_1_triplet
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      For a centered Gaussian difference vector and positive radii, one for each pair. The
+      open-wedge ratio is at least 1 if both pair probabilities are positive. The clique inequality
+      needs no condition on the probabilities.
+  - source: "Theorem 2 (2)"
+    lean: ChromatinGCI.thm2_2_scale_mixture
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      The difference vector is a centered Gaussian vector times one positive random scale that is
+      independent of it. The product bound is for nonempty closed convex symmetric contact sets, the
+      ratio for positive pair probabilities.
+  - source: "Theorem 2 (3) (scalar blocks)"
+    lean: ChromatinGCI.thm2_3_scalar_blocks
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      For a Gaussian law, invariance under all rotations and reflections makes every second-moment
+      block a multiple of the identity.
+  - source: "Theorem 2 (3) (the manifold)"
+    lean: ChromatinGCI.thm2_3_manifold
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      For an isotropic Gaussian polymer whose three pair probabilities, at one cutoff, lie in (0,1):
+      rho is in [-1,1], the variances of the two differences are positive, rho is the correlation of
+      the two differences in each coordinate, and the wedge and clique probabilities are functions
+      of the three pair probabilities.
+  - source: "Theorem 2 (3) (wedge integral)"
+    lean: ChromatinGCI.thm2_3_wedge_integral
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      For d >= 1, a, b > 0 and |rho| < 1, with the noncentral chi-squared distribution function. The
+      integrand is integrable.
+  - source: "Theorem 2 (3) (singular boundary)"
+    lean: ChromatinGCI.thm2_3_wedge_boundary
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      For a, b > 0. At rho = 1 and rho = -1 the wedge probability is the smaller of the two pair
+      probabilities, F(a^2) and F(b^2).
+  - source: "Theorem 2 (3) (even and increasing)"
+    lean: ChromatinGCI.thm2_3_even_increasing
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      For every d >= 1 and a, b > 0 the wedge probability is even in rho on [-1,1] and strictly
+      increasing on the closed interval [0,1].
+  - source: "Theorem 2 (3) (derivative, d = 1)"
+    lean: ChromatinGCI.thm2_3_derivative_one
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      The printed formula for a, b > 0 and tau in (0,1), and its sign.
+  - source: "Theorem 2 (3) (derivative, d >= 2)"
+    lean: ChromatinGCI.thm2_3_derivative
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      The printed formula for a, b > 0 and tau in (0,1), and its sign. The proof differentiates a
+      double integral over the two radii instead of the heat identity.
+  - source: "Theorem 2 (3) (cooperativity)"
+    lean: ChromatinGCI.thm2_3_monotone
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      For d >= 1, a, b > 0 and fixed pair probabilities F(a^2) and F(b^2) the Gaussian cooperativity
+      decreases strictly in rho on [-1,0], and tends to min(P_ij, P_jk)/(P_ij P_jk) for rho to -1.
+  - source: "Theorem 2 (3) (clique integral)"
+    lean: ChromatinGCI.thm2_3_clique_integral
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      The printed double integral for d = 3, a, b > 0 and |rho| < 1, with the inner integral over z
+      written out. The integrand is integrable.
+  - source: "Theorem 2 (3) (clique at rho = 1, -1)"
+    lean: ChromatinGCI.thm2_3_clique_boundary
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      For every d and a, b > 0. The case rho = 1 and a = b, where the paper sets the inverse of 0 to
+      infinity, is stated apart.
+  - source: "Theorem 2 (3) (skew cross-blocks)"
+    lean: ChromatinGCI.thm2_3_skew_block
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      For every d >= 2 there is an example at once for all positive cutoffs. All pair laws are those
+      of an isotropic polymer, the cross-block is skew-symmetric and not zero, and the wedge
+      probability is strictly larger.
+  - source: "Theorem 2 (4)"
+    lean: ChromatinGCI.thm2_4_tether
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      The limits 1/2, 1/2, 1/6 and 2/3 for L > 0, and a ratio below 1 for all small positive noise.
+  - source: "Theorem 3 (1)"
+    lean: ChromatinGCI.thm3_1_realizable_iff
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      For a symmetric P with ones on the diagonal and entries in (0,1) elsewhere, d >= 1 and a
+      positive cutoff. The quantiles enter as the positive solutions of F(q_ij) = P_ij, which exist
+      and are unique.
+  - source: "Theorem 3 (1) (smallest eigenvalue)"
+    lean: ChromatinGCI.thm3_1_perp_iff
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      For N >= 2 and a symmetric matrix G with G1 = 0. For symmetric P the matrix G(P) has these
+      properties; thm3_3_kernel gives G1 = 0.
+  - source: "Theorem 3 (1) (three loci)"
+    lean: ChromatinGCI.thm3_1_three_loci
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      For N = 3 and symmetric positive quantiles the criterion is the psi_d-triangle inequality for
+      all three choices of the middle locus.
+  - source: "Theorem 3 (1) (rank)"
+    lean: ChromatinGCI.thm3_1_rank
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      For every d >= 1, every rank from 1 to N - 1 occurs, for the covariance matrix and for G(P),
+      with all pair probabilities in (0,1).
+  - source: "Theorem 3 (2)"
+    lean: ChromatinGCI.thm3_2_psi_triangle
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      Both forms of the inequality, for an isotropic Gaussian polymer with pair probabilities in
+      (0,1) and a positive cutoff.
+  - source: "Theorem 3 (2) (probabilities 1/2)"
+    lean: ChromatinGCI.thm3_2_half
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      The case d = 3 with two pair probabilities equal to 1/2 and the third in (0,1).
+  - source: "Theorem 3 (2) (the number)"
+    lean: ChromatinGCI.thm3_2_half_value
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      The value 0.101623 with an error below 10^-6, and the factor 1016 against 10^-4.
+  - source: "Theorem 3 (3) (kernel)"
+    lean: ChromatinGCI.thm3_3_kernel
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      G1 = 0 for the double centering of any matrix.
+  - source: "Theorem 3 (3) (concavity)"
+    lean: ChromatinGCI.thm3_3_concave
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      On the space of all real N x N matrices, N >= 2. The function is the infimum of the quadratic
+      form over the unit vectors orthogonal to 1. For a symmetric matrix G with G1 = 0 it is the
+      smallest eigenvalue on the space orthogonal to 1.
+  - source: "Theorem 3 (3) (Jensen)"
+    lean: ChromatinGCI.thm3_3_jensen
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      For N >= 2 and every random matrix with integrable entries. The infimum of the quadratic form
+      is then integrable too.
+  - source: "Theorem 3 (3) (bias and noise)"
+    lean: ChromatinGCI.thm3_3_rates
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      For independent cells whose pair probabilities lie strictly between epsilon_0 and 1 -
+      epsilon_0, 0 < epsilon_0 < 1/2. Every entry of the estimated matrix has a bias of absolute
+      value at most C/M and a noise of order at most M^(-1/2) in probability. The clipping level
+      satisfies M^(-k) <= delta_M <= epsilon_0 for large M, and the constants depend on the law of
+      the cells, which need not be Gaussian.
+  - source: "Theorem 3 (3) (Jensen for the plug-in matrix)"
+    lean: ChromatinGCI.thm3_3_plugin_jensen
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      For N >= 2, every sample size M >= 1 and every clipping level in (0,1/2].
+  - source: "Theorem 3 (3) (no evidence on its own)"
+    lean: ChromatinGCI.thm3_3_negative_eigenvalue
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      For every d >= 1 and every positive cutoff there is an isotropic Gaussian polymer of three
+      loci whose plug-in eigenvalue is negative with probability at least 1/4 for every large sample
+      of independent cells, if the clipping levels are positive and tend to 0. The paper says it in
+      words.
+  - source: "Theorem 4 (1) (triplets)"
+    lean: ChromatinGCI.thm4_1_wedge
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      Independent measurable detection events, independent of the conformation, with positive
+      probabilities. The two pair probabilities are positive, so that the ratios are defined.
+  - source: "Theorem 4 (1) (stars)"
+    lean: ChromatinGCI.thm4_1_star
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      For independent measurable detection events of positive probability, independent of the
+      conformation, k >= 1 loci different from the hinge, a radius for each pair, and positive pair
+      probabilities.
+  - source: "Theorem 4 (1) (complete cases)"
+    lean: ChromatinGCI.thm4_1_complete_case
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      For detection events that are independent of the conformation, with a positive probability
+      that all three loci are detected. Conditioning on it gives back the probability of every event
+      of the conformation. The detection events may depend on each other.
+  - source: "Theorem 4 (2)"
+    lean: ChromatinGCI.thm4_2_ligation
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      For two different neighbours of the hinge and 1 <= d_end < D: the probabilities on a
+      conformation, for a uniform choice without replacement, and the strict inequality.
+  - source: "Theorem 4 (2) (regular degree)"
+    lean: ChromatinGCI.thm4_2_ensemble
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      For three different loci, if the hinge almost surely has D >= 3 neighbours and the two pair
+      probabilities are positive: the averaged pair probabilities 2 P/D, the factor D/(2(D-1)) after
+      the average over all conformations, and its range (1/2, 3/4].
+  - source: "Theorem 5 (1) (kissing number)"
+    lean: ChromatinGCI.thm5_1_kissing_number
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      At most 12 points of the unit sphere of three-dimensional space have pairwise distances of at
+      least 1 (Schuette and van der Waerden 1953). The paper cites it; it is proved here after Musin
+      (2006), with files adapted from the formalization by Marek Wrzos.
+  - source: "Theorem 5 (1)"
+    lean: ChromatinGCI.thm5_1_packing
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      For every map of the polytope, every locus and every set of other loci, at one positive cutoff
+      in dimension 3. The bound 12 comes from thm5_1_kissing_number.
+  - source: "Theorem 5 (1) (N >= 14)"
+    lean: ChromatinGCI.thm5_1_strict_cube
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      For every N >= 14 and every positive cutoff: a proper subset of the cube.
+  - source: "Theorem 5 (1) (dimension 13)"
+    lean: ChromatinGCI.thm5_1_strict_dim13
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      For 14 loci and every positive cutoff: the polytope for conformations in dimension 3 is a
+      proper subset of the one for conformations in dimension 13.
+  - source: "Theorem 5 (1) (mixtures)"
+    lean: ChromatinGCI.thm5_1_mixture
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      If one locus has positive contact probabilities with all loci of a set I of other loci, and
+      the contacts between two different loci of I have probability 0, then every mixture of K
+      conformations in dimension 3 with these pair probabilities has K >= |I|/12, at one positive
+      cutoff.
+  - source: "Theorem 5 (2)"
+    lean: ChromatinGCI.thm5_2_kl
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      For a law with the contact map of the twin and finite divergence from the reference law. The
+      infimum over the family is attained at the twin, it is finite, and it bounds the binary
+      divergence of every event, in particular of every open wedge.
+  - source: "Theorem 5 (3a)"
+    lean: ChromatinGCI.thm5_3a_loewner
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      Both networks are stable: their stiffness matrices are positive on the vectors with sum zero.
+      The covariance matrices are the inverses of the stiffness matrices on this space and vanish on
+      the constant vector (no common translation). The comparison of the covariances as quadratic
+      forms on this space, of the pair variances, and of the pair probabilities at one cutoff. It is
+      proved directly; Loewner's theorem is not cited.
+  - source: "Theorem 5 (3b) (response)"
+    lean: ChromatinGCI.thm5_3b_response
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      For any measurable contact vector with values in [0,1]^m: the derivative of the contact map in
+      the couplings is the covariance matrix of the contacts, and couplings at one anchor move the
+      contact map within the image of their space.
+  - source: "Theorem 5 (3b) (dimension)"
+    lean: ChromatinGCI.thm5_3b_dim
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      For distinct pairs of distinct loci the space of perturbations at an anchor has dimension at
+      most N - 1.
+  - source: "Theorem 6 (1) (odds ratio)"
+    lean: ChromatinGCI.thm6_1_coop_iff_oddsRatio
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      For positive off-diagonal cells, so that the odds ratio is defined.
+  - source: "Theorem 6 (1) (cross products)"
+    lean: ChromatinGCI.thm6_1_coop_iff_crossProduct
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      The form without division, for every table with positive marginals.
+  - source: "Theorem 6 (1) (limit laws)"
+    lean: ChromatinGCI.thm6_1_limit_laws
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      Positive pair and wedge probabilities, and a positive probability that all three loci are
+      detected. The traces are independent and identically distributed, with detection flags that
+      are independent of the conformation. Then almost surely the number of complete cases tends to
+      infinity and the estimated cooperativity is defined for all large samples. The limit variance
+      for the linear form is that of C_ij C_jk - P_jk C_ij - P_ij C_jk. The dimension d is
+      arbitrary.
+  - source: "Theorem 6 (1) (defined estimators)"
+    lean: ChromatinGCI.thm6_1_estimators_defined
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      Under the conditions of the bootstrap statement: for almost every sequence of traces the
+      estimators of all triplets are defined for large samples, and the bootstrap probability that a
+      resample leaves this range tends to 0. The paper does not say it. The bootstrap statement
+      needs it, because Lean gives undefined estimators a value without meaning.
+  - source: "Theorem 6 (1) (bootstrap)"
+    lean: ChromatinGCI.thm6_1_bootstrap
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      For traces as in the limit laws, d >= 1 and a finite family of triplets, each detected with
+      positive probability, with pair probabilities in (0,1), positive wedge probabilities and |rho|
+      < 1. The estimates minus their true values, times the square root of M, have a joint Gaussian
+      limit law, and for almost every sequence of traces the bootstrap laws converge weakly to it.
+      The resample draws whole traces with their detection flags.
+  - source: "Theorem 6 (1) (monotone likelihood ratio)"
+    lean: ChromatinGCI.thm6_1_likelihood_ratio
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      For every table with margins that fit together and every odds ratio omega > 0: the
+      probabilities sum to 1, the likelihood ratio of two odds ratios is monotone, and the
+      distribution function does not increase in omega. For omega = 1 it is Fisher's p-value.
+  - source: "Theorem 6 (1) (Fisher's test)"
+    lean: ChromatinGCI.thm6_1_fisher
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      For every sample size and every level. The null hypothesis is written as P_ij P_jk <=
+      P_(j;ik), which also covers pair probabilities 0.
+  - source: "Theorem 6 (1) (Benjamini and Yekutieli)"
+    lean: ChromatinGCI.thm6_1_benjamini_yekutieli
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      The theorem of Benjamini and Yekutieli (2001) for arbitrary dependence. The false discovery
+      proportion is V/max(R,1). The paper uses it; it is proved here.
+  - source: "Theorem 6 (1) (scan)"
+    lean: ChromatinGCI.thm6_1_scan
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      For traces as in the limit laws and a level q >= 0: their procedure for the p-values of any
+      finite nonempty family of triplets, with the true number of null hypotheses in the bound.
+  - source: "Theorem 6 (2) (upper bound)"
+    lean: ChromatinGCI.thm6_2_upper
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      For a positive cutoff, p_0 > 0 and an error sum gamma > 0: a test for every family of K >= 1
+      triplets, disjoint or not, and every separation in (0,1].
+  - source: "Theorem 6 (2) (lower bound)"
+    lean: ChromatinGCI.thm6_2_lower
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      For d >= 1, a positive cutoff, K >= 1 triplets without common loci, p_0 in (0,1/4], Delta in
+      (0,1/2] and an error sum of at most gamma < 1: every test needs this number of observations,
+      with an explicit constant. The alternatives have a density.
+  - source: "Theorem 6 (2) (one triplet)"
+    lean: ChromatinGCI.thm6_2_single
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      For d >= 1, a positive cutoff, p_0 in (0,1/4] and Delta in (0,1/2]. M* is defined with an
+      error sum gamma in (0,1), which the paper does not print. The constants depend on p_0 and
+      gamma only.
+  - source: "Theorem 6 (2) (scan)"
+    lean: ChromatinGCI.thm6_2_scan
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      For d >= 1, a positive cutoff, K >= 2 triplets without common loci, p_0 in (0,1/4] and Delta
+      in (0,1/2]. M* is defined with an error sum gamma in (0,1), which the paper does not print.
+      The constants depend on p_0 and gamma only.
+  - source: "Section 6.1 (joint detection)"
+    lean: ChromatinGCI.discussion_selection_example
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      The example in which the detection depends on both contacts and the complete-case ratio is
+      1/5.
+acknowledgements: >-
+  Uses Mathlib v4.35.0, in particular Gaussian measures, characteristic functions, convergence in distribution, relative
+  entropy, tilted measures and positive semidefinite matrices.
