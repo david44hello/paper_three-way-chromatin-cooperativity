@@ -2,7 +2,7 @@
 
 The paper's link is on the [front page of this repository](https://github.com/david44hello/paper_three-way-chromatin-cooperativity).
 
-This folder proves Theorems 1 to 6 of the paper, with the remark after Theorem 1 and the example of Section 6.1. Together they are 66 theorems in Lean, because the results have many parts. The analysis of data, the simulations and a few remarks inside the theorems are not formalized; the [guide](WHAT_TO_READ.md) lists them.
+This folder proves Theorems 1 to 6 of the paper, with the remark after Theorem 1 and the example of Section 6.1. Together they are 66 theorems in Lean, because the results have many parts. The analysis of data, the simulations and a few remarks inside the theorems are not formalized; the [guide](WHAT_TO_READ.md) lists them. It also says where a statement differs from the paper, for example the upper bound on the clipping level in Theorem 3 (3).
 
 - **No step of the paper and no published result is assumed.** The results that the paper cites and that the theorems need are proved here, among them the Gaussian correlation inequality of Royen, the theorem of Benjamini and Yekutieli, and the kissing number of three-dimensional space. The files for the kissing number are adapted from the [formalization by Marek Wrzos](https://github.com/Pendzoncymisio/kissing-number-lean/tree/2e403b0d1afe84f41a90cb77d926bc31666a8972) (Apache License 2.0).
 - All proofs use only Lean's three standard axioms.

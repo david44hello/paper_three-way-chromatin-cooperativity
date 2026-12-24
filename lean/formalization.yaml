@@ -3,56 +3,50 @@ project:
   name: >-
     Three-way chromatin cooperativity: bounds for Gaussian polymers, and tests
   description: >-
-    Sixty-six compared theorems on contact probabilities of N random points in R^d, d >= 1, a model
-    for contacts between the loci of a chromosome. Two loci are in contact if their distance is at
-    most a positive cutoff. The cooperativity of a triplet is the probability that one locus touches
-    both others, divided by the product of the two pair probabilities, which are positive. (Theorem
-    1) For a reference probability measure and measurable contact functions with values in [0,1],
-    every contact map in the relative interior of the realizable maps belongs to exactly one law of
-    the exponential family with pair interactions. Among all absolutely continuous laws with this
-    map it is the only one of smallest relative entropy. (Theorem 2) If the vector of the
-    differences of the positions is centered Gaussian, also with a singular covariance or times an
-    independent positive random scale, the cooperativity is at least 1. The proof includes the
-    Gaussian correlation inequality of Royen. For isotropic Gaussian polymers with pair
-    probabilities in (0,1), the three pair probabilities of a triplet determine the probabilities of
-    the open wedge and of the clique, with integral formulas (for the clique in dimension 3), and
-    for the wedge derivatives and strict monotonicity in the absolute value of the correlation.
-    (Theorem 3) Numbers in (0,1) are the pair probabilities of an isotropic Gaussian polymer if and
-    only if a matrix of chi-squared quantiles is positive semidefinite. If this matrix is estimated
-    from M independent cells, if all pair probabilities lie strictly between a fixed epsilon_0 and 1
-    - epsilon_0, and if the frequencies are clipped at a level between M^(-k) and epsilon_0, then
-    for large M every entry has a bias of at most C/M and a noise of order at most M^(-1/2). The
-    constants depend on the law. For one polymer of three loci, and positive clipping levels that
-    tend to 0, the smallest eigenvalue of the estimate is negative with probability at least 1/4 for
-    all large M. (Theorem 4) If loci are lost independently of each other and of the conformation,
-    and each is detected with positive probability, the measured cooperativity, with a contact of a
-    lost locus counted as no contact, is the true one divided by the detection probability of the
-    middle locus. A ligation with two free ends, which
-    choose two of the neighbours uniformly without replacement, multiplies it by D/(2(D-1)) if the
-    middle locus always has D >= 3 neighbours. (Theorem 5) In dimension 3 the contact probabilities
-    satisfy a packing inequality. It rests on the kissing number: at most 12 points of the unit
-    sphere have pairwise distances of at least 1. This is proved too, after Musin, with files
-    adapted from the formalization by Marek Wrzos. For a law of finite divergence that has the same
-    contact map as a member of the family, the smallest relative entropy to the family is at least
-    the binary divergence between this law and that member for every event. Weaker attractive
-    springs do not raise a contact probability of an isotropic Gaussian polymer, as long as the
-    network stays stable. In the exponential family the derivative of the contact map in the
-    couplings is the covariance matrix of the contacts. So changes of the couplings at one locus
-    move the map, to first order, only within the image of the space of these changes. This space
-    has dimension at most N - 1 if the contacts belong to different pairs of distinct loci. (Theorem
-    6) For independent and identically distributed traces whose detection flags are independent of
-    the conformation: limit laws of the estimated cooperativity, if the wedge and pair probabilities
-    are positive and all three loci are detected with positive probability; consistency of the
-    bootstrap over whole traces, if also the pair probabilities are below 1 and |rho| < 1; valid
-    p-values of Fisher's exact test for every sample size; and the procedure of Benjamini and
-    Yekutieli for every finite family of triplets. The least number of observations for a test whose
-    two error probabilities add up to at most gamma, 0 < gamma < 1, is of the order Delta^(-2) for
-    one triplet and log(K) Delta^(-2) for K >= 2 triplets without common loci. Here the
-    cooperativity of the alternative is at most 1 - Delta, Delta in (0,1/2], and its two pair
-    probabilities lie in [p_0, 1 - p_0], p_0 in (0,1/4]. Also compared are the remark after Theorem
-    1, an example of a polymer that is not centered and has a cooperativity below 1 (Theorem 2 (4)),
-    a triangle bound for the pair probabilities of three loci (Theorem 3 (2)) and an example of
-    selective detection (Section 6.1).
+    Sixty-six compared theorems on contact probabilities of N random points in R^d, d >= 1, a model for contacts
+    between the loci of a chromosome. Two loci are in contact if their distance is at most a positive cutoff. The
+    cooperativity of a triplet is the probability that one locus touches both others, divided by the product of the
+    two pair probabilities, which are positive. (Theorem 1) For a reference probability measure and measurable contact
+    functions with values in [0,1], every contact map in the relative interior of the realizable maps belongs to
+    exactly one law of the exponential family with pair interactions. Among all absolutely continuous laws with this
+    map it is the only one of smallest relative entropy. (Theorem 2) If the vector of the differences of the positions
+    is centered Gaussian, also with a singular covariance or times an independent positive random scale, the
+    cooperativity is at least 1. The proof includes the Gaussian correlation inequality of Royen. For isotropic
+    Gaussian polymers with pair probabilities in (0,1), the three pair probabilities of a triplet determine the
+    probabilities of the open wedge and of the clique, with integral formulas (for the clique in dimension 3), and for
+    the wedge derivatives and strict monotonicity in the absolute value of the correlation. (Theorem 3) Let a number
+    P_ij = P_ji in (0,1) be given for each pair of different loci. These numbers are the pair probabilities of an
+    isotropic Gaussian polymer if and only if the Gram matrix G = -(1/2) H D H is positive semidefinite. Here D has
+    the entries 1/q_ij off the diagonal, where q_ij is the chi-squared quantile (d degrees of freedom) of P_ij, and
+    zeros on the diagonal, and H is the identity matrix minus the matrix with all entries 1/N. If G is estimated from
+    M independent cells, if all pair probabilities lie strictly between a fixed epsilon_0 and 1 - epsilon_0, and if
+    the frequencies are clipped at a level between M^(-k) and epsilon_0, then for large M every entry has a bias of at
+    most C/M and a noise of order at most M^(-1/2). The constants depend on the law. For one polymer of three loci,
+    and positive clipping levels that tend to 0, the smallest eigenvalue of the estimate is negative with probability
+    at least 1/4 for all large M. (Theorem 4) If loci are lost independently of each other and of the conformation,
+    and each is detected with positive probability, the measured cooperativity, with a contact of a lost locus counted
+    as no contact, is the true one divided by the detection probability of the middle locus. A ligation with two free
+    ends, which choose two of the neighbours uniformly without replacement, multiplies it by D/(2(D-1)) if the middle
+    locus always has D >= 3 neighbours. (Theorem 5) In dimension 3 the contact probabilities satisfy a packing
+    inequality. It rests on the kissing number: at most 12 points of the unit sphere have pairwise distances of at
+    least 1. This is proved too, after Musin, with files adapted from the formalization by Marek Wrzos. For a law of
+    finite divergence that has the same contact map as a member of the family, the smallest relative entropy to the
+    family is at least the binary divergence between this law and that member for every event. Weaker attractive
+    springs do not raise a contact probability of an isotropic Gaussian polymer, as long as the network stays stable.
+    In the exponential family the derivative of the contact map in the couplings is the covariance matrix of the
+    contacts. So changes of the couplings at one locus move the map, to first order, only within the image of the
+    space of these changes. This space has dimension at most N - 1 if the contacts belong to different pairs of
+    distinct loci. (Theorem 6) For independent and identically distributed traces whose detection flags are
+    independent of the conformation: limit laws of the estimated cooperativity, if the wedge and pair probabilities
+    are positive and all three loci are detected with positive probability; consistency of the bootstrap over whole
+    traces, if also the pair probabilities are below 1 and |rho| < 1; valid p-values of Fisher's exact test for every
+    sample size; and the procedure of Benjamini and Yekutieli for every finite family of triplets. The least number of
+    observations for a test whose two error probabilities add up to at most gamma, 0 < gamma < 1, is of the order
+    Delta^(-2) for one triplet and log(K) Delta^(-2) for K >= 2 triplets without common loci. Here the cooperativity
+    of the alternative is at most 1 - Delta, Delta in (0,1/2], and its two pair probabilities lie in [p_0, 1 - p_0],
+    p_0 in (0,1/4]. Also compared are the remark after Theorem 1, an example of a polymer that is not centered and has
+    a cooperativity below 1 (Theorem 2 (4)), a triangle bound for the pair probabilities of three loci (Theorem 3 (2))
+    and an example of selective detection (Section 6.1).
   authors: [Dave Goel]
   license: Apache-2.0
   responsible_maintainers: [Dave Goel]
@@ -330,16 +324,18 @@ alignment:
     module: RegistryChallenge
     status: proved
     note: >-
-      For landmarks at -L e_1, 0, L e_1 with L > 0 and the contact radius L: the limits 1/2, 1/2,
-      1/6 and 2/3 as the noise tends to 0, and a ratio below 1 for all small positive noise.
+      For landmarks at -L e_1, 0, L e_1 with L > 0 and the contact radius L: in dimension 3 and with independent
+      standard Gaussian noises of one size, the limits 1/2, 1/2, 1/6 and 2/3 as the noise tends to 0, and a ratio
+      below 1 for all small positive noise.
   - source: "Theorem 3 (1)"
     lean: ChromatinGCI.thm3_1_realizable_iff
     module: RegistryChallenge
     status: proved
     note: >-
-      For a symmetric P with ones on the diagonal and entries in (0,1) elsewhere, d >= 1 and a
-      positive cutoff. The quantiles enter as the positive solutions of F(q_ij) = P_ij, which exist
-      and are unique.
+      For a symmetric P with ones on the diagonal and entries in (0,1) elsewhere, d >= 1 and a positive cutoff. The
+      criterion is that the Gram matrix G(P) = -(1/2) H D H is positive semidefinite, where D has the entries 1/q_ij
+      off the diagonal and zeros on the diagonal, and H is the identity matrix minus the matrix with all entries 1/N.
+      The quantiles enter as the positive solutions of F(q_ij) = P_ij, which exist and are unique.
   - source: "Theorem 3 (1) (smallest eigenvalue)"
     lean: ChromatinGCI.thm3_1_perp_iff
     module: RegistryChallenge
@@ -461,7 +457,7 @@ alignment:
     module: RegistryChallenge
     status: proved
     note: >-
-      For three different loci, if the hinge almost surely has D >= 3 neighbours and the two pair
+      For two free ends and three different loci, if the hinge almost surely has D >= 3 neighbours and the two pair
       probabilities are positive: the averaged pair probabilities 2 P/D, the factor D/(2(D-1)) after
       the average over all conformations, and its range (1/2, 3/4].
   - source: "Theorem 5 (1) (kissing number)"
@@ -506,9 +502,9 @@ alignment:
     module: RegistryChallenge
     status: proved
     note: >-
-      For a law with the contact map of the twin and finite divergence from the reference law. The
-      infimum over the family is attained at the twin, it is finite, and it bounds the binary
-      divergence of every event, in particular of every open wedge.
+      For a law with the contact map of the twin and finite divergence from the reference law. The infimum over the
+      family is attained at the twin, it is finite, and it bounds the binary divergence of every event, in particular
+      of every open wedge. An event that has probability 0 or 1 under the twin has the same probability under the law.
   - source: "Theorem 5 (3a)"
     lean: ChromatinGCI.thm5_3a_loewner
     module: RegistryChallenge
