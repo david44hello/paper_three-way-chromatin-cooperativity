@@ -1,0 +1,7 @@
+Copyright (C) Dave Goel 2026--now.
+
+The files Basic, Cap, Copositive, Majorant, OnePoint, TwoPoints, ThreePoints, FourPoints, Rows and Sphere in
+lean/ChromatinGCI/Proofs/Kissing/ are adapted from KissingNumber/Basic.lean and KissingNumber/Musin.lean of
+https://github.com/Pendzoncymisio/kissing-number-lean (commit 2e403b0d1afe84f41a90cb77d926bc31666a8972),
+Copyright (c) 2026 Marek Wrzos, licensed under the Apache License 2.0. The files were divided, the imports and
+module headers were changed, and the certificates for the polynomial inequalities have new proofs.
