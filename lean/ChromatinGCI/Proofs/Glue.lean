@@ -1,7 +1,7 @@
 -- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 module
 
-public import ChromatinGCI.Defs.Models
+public import ChromatinGCI.Defs.Basic
 public import ChromatinGCI.Proofs.Dropout
 public import ChromatinGCI.Proofs.Tether
 public import ChromatinGCI.Proofs.Entropy
@@ -13,11 +13,6 @@ open MeasureTheory ProbabilityTheory Set Filter Topology InformationTheory
 
 noncomputable section
 namespace ChromatinGCI
-
-public theorem ballEvent_comm {N d : ℕ} (i j : Fin N) (R : ℝ) :
-    (ballEvent i j R : Set (Config N d)) = ballEvent j i R := by
-  ext r
-  simp [ballEvent, norm_sub_rev]
 
 public theorem thm4_1_wedge_proof {N d : ℕ} (μ : Measure (Config N d)) [IsProbabilityMeasure μ]
     {Y : Type*} [MeasurableSpace Y] (ν : Measure Y) [IsProbabilityMeasure ν]

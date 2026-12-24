@@ -49,7 +49,8 @@ public theorem inv_eq_sqrt_pairVar_div (hd : 1 ≤ d) (hμ : IsIsoGaussian μ S)
     rw [e, div_pow, Real.sq_sqrt hv.le]
   exact ⟨hv, by rw [ha', inv_div]⟩
 
-/-- **Statement `thm2_3_rho_eq_corr`.** -/
+/-- The number `ρ` from the three pair probabilities is the correlation of the two differences. It is a
+part of `thm2_3_manifold`. -/
 public theorem thm2_3_rho_eq_corr_proof {N d : ℕ} (hd : 1 ≤ d) (R : ℝ) (hR : 0 < R)
     (S : Matrix (Fin N) (Fin N) ℝ) (μ : Measure (Config N d)) (hμ : IsIsoGaussian μ S)
     (i j k : Fin N) (a b c : ℝ) (ha : 0 < a) (hb : 0 < b) (hc : 0 < c)

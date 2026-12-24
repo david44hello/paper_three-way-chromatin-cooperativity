@@ -135,7 +135,7 @@ theorem inv_sq_eq (hd : 1 ≤ d) (hμ : IsIsoGaussian μ S) {R : ℝ} (hR : 0 < 
   obtain ⟨hv, e⟩ := quantile_eq hd hμ hR hP (by positivity) hqa
   exact ⟨hv, by rw [inv_pow, e, inv_div]⟩
 
-/-- **Statement `thm2_3_rho_mem_Icc`.** -/
+/-- The number `ρ` from the three pair probabilities lies in `[-1, 1]`. It is a part of `thm2_3_manifold`. -/
 public theorem thm2_3_rho_mem_Icc_proof {N d : ℕ} (hd : 1 ≤ d) (R : ℝ) (hR : 0 < R)
     (S : Matrix (Fin N) (Fin N) ℝ) (μ : Measure (Config N d)) (hμ : IsIsoGaussian μ S)
     (i j k : Fin N) (a b c : ℝ) (ha : 0 < a) (hb : 0 < b) (hc : 0 < c)
@@ -165,118 +165,5 @@ public theorem thm2_3_rho_mem_Icc_proof {N d : ℕ} (hd : 1 ≤ d) (R : ℝ) (hR
     linarith
   · rw [div_le_iff₀ hpos]
     linarith
-
-/-- Singular boundary core: `(σ²_ij + σ²_jk - σ²_ik)² = 4 σ²_ij σ²_jk` forces
-`P_{j;ik} = min(P_ij, P_jk)`. -/
-theorem wedge_eq_min_of_cs_eq (hd : 1 ≤ d) (hμ : IsIsoGaussian μ S) (R : ℝ) (i j k : Fin N)
-    (hv1 : 0 < pairVar S i j)
-    (hB2 : (pairVar S i j + pairVar S j k - pairVar S i k) ^ 2 =
-      4 * pairVar S i j * pairVar S j k) :
-    wedgeProb μ i j k R R = min (pairProb μ i j R) (pairProb μ j k R) := by
-  haveI := hμ.1
-  have s := isoGaussian_symm hd hμ
-  set B2 := pairVar S i j + pairVar S j k - pairVar S i k with hB2def
-  set x : Fin N → ℝ := Pi.single i 1 - Pi.single j 1 with hx
-  set y : Fin N → ℝ := Pi.single k 1 - Pi.single j 1 with hy
-  set w : Fin N → ℝ := (2 * pairVar S i j) • y - B2 • x with hw
-  have hxx : x ⬝ᵥ S *ᵥ x = pairVar S i j := by
-    rw [hx, bil_single_sub, s j i]; unfold pairVar; ring
-  have hyy : y ⬝ᵥ S *ᵥ y = pairVar S j k := by
-    rw [hy, bil_single_sub, s k j]; unfold pairVar; ring
-  have hxy : x ⬝ᵥ S *ᵥ y = B2 / 2 := by
-    rw [hx, hy, bil_single_sub, hB2def]; unfold pairVar; ring
-  have hyx : y ⬝ᵥ S *ᵥ x = B2 / 2 := by
-    rw [hx, hy, bil_single_sub, hB2def, s k i, s k j, s j i]; unfold pairVar; ring
-  have hQ0 : w ⬝ᵥ S *ᵥ w = 0 := by
-    rw [hw]
-    simp only [mulVec_sub, mulVec_smul, sub_dotProduct, dotProduct_sub, smul_dotProduct,
-      dotProduct_smul, smul_eq_mul, hxx, hyy, hxy, hyx]
-    linear_combination (-pairVar S i j) * hB2
-  have hcoord : ∀ a : Fin d, ∀ᵐ r ∂μ, linF w (Pi.single a 1) r = 0 := by
-    intro a
-    have hint := integrable_linF_mul μ w w (Pi.single a 1) (Pi.single a 1)
-    have h0 : ∫ r, linF w (Pi.single a 1) r * linF w (Pi.single a 1) r ∂μ = 0 := by
-      rw [integral_linF_mul hμ, hQ0, mul_zero]
-    have := (integral_eq_zero_iff_of_nonneg (fun r => mul_self_nonneg _) hint).1 h0
-    filter_upwards [this] with r hr
-    simpa using hr
-  have hall : ∀ᵐ r ∂μ, ∀ a : Fin d, linF w (Pi.single a 1) r = 0 := ae_all_iff.2 hcoord
-  have hlin : ∀ (a : Fin d) (r : Config N d), linF w (Pi.single a 1) r =
-      2 * pairVar S i j * (r k a - r j a) - B2 * (r i a - r j a) := by
-    intro a r
-    simp [linF, hw, hx, hy, Pi.single_apply, sub_mul, mul_sub, Finset.sum_sub_distrib]
-  have hae : ∀ᵐ r ∂μ, (2 * pairVar S i j) * ‖r k - r j‖ = |B2| * ‖r i - r j‖ := by
-    filter_upwards [hall] with r hr
-    have hvec : (2 * pairVar S i j) • (r k - r j) = B2 • (r i - r j) := by
-      ext a
-      have := hr a
-      rw [hlin] at this
-      simp only [PiLp.smul_apply, PiLp.sub_apply, smul_eq_mul]
-      linarith
-    have := congrArg norm hvec
-    rwa [norm_smul, norm_smul, Real.norm_eq_abs, Real.norm_eq_abs,
-      abs_of_pos (by positivity : (0 : ℝ) < 2 * pairVar S i j)] at this
-  have hv1' : (0 : ℝ) < 2 * pairVar S i j := by positivity
-  unfold wedgeProb pairProb
-  rcases le_or_gt |B2| (2 * pairVar S i j) with hcase | hcase
-  · have hsub : ∀ᵐ r ∂μ, r ∈ ballEvent i j R → r ∈ ballEvent j k R := by
-      filter_upwards [hae] with r hr h1
-      simp only [ballEvent, mem_ofPred_eq] at h1 ⊢
-      rw [norm_sub_rev]
-      have hh : 2 * pairVar S i j * ‖r k - r j‖ ≤ 2 * pairVar S i j * R := by
-        rw [hr]
-        nlinarith [norm_nonneg (r i - r j), abs_nonneg B2]
-      exact le_of_mul_le_mul_left hh hv1'
-    have heq : μ.real (ballEvent i j R ∩ ballEvent j k R) = μ.real (ballEvent i j R) :=
-      measureReal_congr (Filter.eventuallyEqSet_iff.2
-        (hsub.mono fun r hr => ⟨fun h => h.1, fun h => ⟨h, hr h⟩⟩))
-    rw [heq, min_eq_left]
-    rw [← heq]
-    exact measureReal_mono inter_subset_right
-  · have hsub : ∀ᵐ r ∂μ, r ∈ ballEvent j k R → r ∈ ballEvent i j R := by
-      filter_upwards [hae] with r hr h1
-      simp only [ballEvent, mem_ofPred_eq] at h1 ⊢
-      rw [norm_sub_rev] at h1
-      by_contra hcon
-      push Not at hcon
-      have hBpos : 0 < |B2| := lt_trans hv1' hcase
-      have : |B2| * R < |B2| * ‖r i - r j‖ := mul_lt_mul_of_pos_left hcon hBpos
-      have h2 : 2 * pairVar S i j * ‖r k - r j‖ ≤ 2 * pairVar S i j * R :=
-        mul_le_mul_of_nonneg_left h1 hv1'.le
-      have hR0 : 0 ≤ R := le_trans (norm_nonneg _) h1
-      linarith [mul_le_mul_of_nonneg_right hcase.le hR0]
-    have heq : μ.real (ballEvent i j R ∩ ballEvent j k R) = μ.real (ballEvent j k R) :=
-      measureReal_congr (Filter.eventuallyEqSet_iff.2
-        (hsub.mono fun r hr => ⟨fun h => h.2, fun h => ⟨hr h, h⟩⟩))
-    rw [heq, min_eq_right]
-    rw [← heq]
-    exact measureReal_mono inter_subset_left
-
-/-- **Statement `thm2_3_boundary`.** -/
-public theorem thm2_3_boundary_proof {N d : ℕ} (hd : 1 ≤ d) (R : ℝ) (hR : 0 < R)
-    (S : Matrix (Fin N) (Fin N) ℝ) (μ : Measure (Config N d)) (hμ : IsIsoGaussian μ S)
-    (i j k : Fin N) (a b c : ℝ) (ha : 0 < a) (hb : 0 < b) (hc : 0 < c)
-    (h01 : pairProb μ i j R ∈ Ioo (0 : ℝ) 1 ∧ pairProb μ j k R ∈ Ioo (0 : ℝ) 1 ∧
-      pairProb μ i k R ∈ Ioo (0 : ℝ) 1)
-    (hqa : chiSqCDF d (a ^ 2) = pairProb μ i j R) (hqb : chiSqCDF d (b ^ 2) = pairProb μ j k R)
-    (hqc : chiSqCDF d (c ^ 2) = pairProb μ i k R)
-    (hρ : |(a⁻¹ ^ 2 + b⁻¹ ^ 2 - c⁻¹ ^ 2) / (2 * a⁻¹ * b⁻¹)| = 1) :
-    wedgeProb μ i j k R R = min (pairProb μ i j R) (pairProb μ j k R) := by
-  obtain ⟨hv1, ia⟩ := inv_sq_eq hd hμ hR h01.1.2 ha hqa
-  obtain ⟨hv2, ib⟩ := inv_sq_eq hd hμ hR h01.2.1.2 hb hqb
-  obtain ⟨hv3, ic⟩ := inv_sq_eq hd hμ hR h01.2.2.2 hc hqc
-  have hD : 0 < 2 * a⁻¹ * b⁻¹ := by positivity
-  rw [abs_div, abs_of_pos hD, div_eq_one_iff_eq hD.ne'] at hρ
-  have hsq : (a⁻¹ ^ 2 + b⁻¹ ^ 2 - c⁻¹ ^ 2) ^ 2 = (2 * a⁻¹ * b⁻¹) ^ 2 := by
-    rw [← sq_abs, hρ]
-  have e1 : (a⁻¹ ^ 2 + b⁻¹ ^ 2 - c⁻¹ ^ 2) ^ 2 =
-      (pairVar S i j + pairVar S j k - pairVar S i k) ^ 2 / (R ^ 2) ^ 2 := by
-    rw [ia, ib, ic]
-    ring
-  have e2 : (2 * a⁻¹ * b⁻¹) ^ 2 = 4 * pairVar S i j * pairVar S j k / (R ^ 2) ^ 2 := by
-    rw [show (2 * a⁻¹ * b⁻¹) ^ 2 = 4 * a⁻¹ ^ 2 * b⁻¹ ^ 2 by ring, ia, ib]
-    ring
-  rw [e1, e2, div_left_inj' (by positivity)] at hsq
-  exact wedge_eq_min_of_cs_eq hd hμ R i j k hv1 hsq
 
 end ChromatinGCI

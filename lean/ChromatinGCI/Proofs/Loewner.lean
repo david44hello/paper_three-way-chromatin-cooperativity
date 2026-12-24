@@ -21,11 +21,12 @@ public theorem thm5_3a_loewner_proof {N d : ℕ} (hd : 1 ≤ d) (K K' S S' : Mat
     (hK'pos : ∀ v : Fin N → ℝ, ∑ i, v i = 0 → v ≠ 0 → 0 < v ⬝ᵥ K'.mulVec v)
     (hS : S.IsSymm ∧ S.mulVec (fun _ => 1) = 0 ∧ K * S = centering N)
     (hS' : S'.IsSymm ∧ S'.mulVec (fun _ => 1) = 0 ∧ K' * S' = centering N) :
-    (∀ u v, pairVar S u v ≤ pairVar S' u v) ∧
+    (∀ x : Fin N → ℝ, ∑ i, x i = 0 → x ⬝ᵥ S.mulVec x ≤ x ⬝ᵥ S'.mulVec x) ∧
+      (∀ u v, pairVar S u v ≤ pairVar S' u v) ∧
       ∀ R : ℝ, 0 < R → ∀ μ μ' : Measure (Config N d), IsIsoGaussian μ S →
         IsIsoGaussian μ' S' → ∀ u v, pairProb μ' u v R ≤ pairProb μ u v R := by
-  have hvar := thm5_3a_pairVar_proof hd K K' S S' hK hKker κ hκ ends hK' hK'ker hK'pos hS hS'
-  refine ⟨hvar, fun R hR μ μ' hμ hμ' u v => ?_⟩
+  obtain ⟨hquad, hvar⟩ := thm5_3a_pairVar_proof hd K K' S S' hK hKker κ hκ ends hK' hK'ker hK'pos hS hS'
+  refine ⟨hquad, hvar, fun R hR μ μ' hμ hμ' u v => ?_⟩
   haveI : IsProbabilityMeasure μ' := @IsGaussian.toIsProbabilityMeasure _ _ _ _ _ μ' hμ'.1
   rcases (pairVar_nonneg hd hμ u v).eq_or_lt with h | h
   · rw [pairProb_eq_one_of_pairVar_eq_zero hμ hR.le h.symm]

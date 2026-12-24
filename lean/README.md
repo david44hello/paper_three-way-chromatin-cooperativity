@@ -1,28 +1,24 @@
-# Gaussian correlation bounds for three-way chromatin contacts in Lean
+# Lean 4 formalization: Cohesin Depletion Flips Three-Way Chromatin Cooperativity from Negative to Positive
 
 The paper's link is on the [front page of this repository](https://github.com/david44hello/paper_three-way-chromatin-cooperativity).
 
-Selected mathematical results of Theorems 1 to 6 of the paper are proved here in Lean 4, with the scope listed in
-[the map](CLAIM_MAP.tsv). Royen's Gaussian correlation inequality, which Theorem 2 uses, is proved here as well. One
-published result is taken as a stated hypothesis: the kissing number 12 of three-dimensional space (Theorem 5(1)). The closed-form
-integrals of Theorem 2(3), the asymptotic and minimax statements of Theorem 6 and the numerical values are not
-formalized. The [guide](WHAT_TO_READ.md) lists every result with what it takes as given.
+This folder proves Theorems 1 to 6 of the paper, with the remark after Theorem 1 and the example of Section 6.1. Together they are 66 theorems in Lean, because the results have many parts. The analysis of data, the simulations and a few remarks inside the theorems are not formalized; the [guide](WHAT_TO_READ.md) lists them.
 
-## How to verify
+- **No step of the paper and no published result is assumed.** The results that the paper cites and that the theorems need are proved here, among them the Gaussian correlation inequality of Royen, the theorem of Benjamini and Yekutieli, and the kissing number of three-dimensional space. The files for the kissing number are adapted from the [formalization by Marek Wrzos](https://github.com/Pendzoncymisio/kissing-number-lean/tree/2e403b0d1afe84f41a90cb77d926bc31666a8972) (Apache License 2.0).
+- All proofs use only Lean's three standard axioms.
+- The one file with open proofs is `RegistryChallenge.lean`. It states the 66 compared theorems for an independent check with `lake comparator`.
 
-Install [Lean via elan](https://lean-lang.org/install/), Git, Bash, Python 3 and GNU coreutils. In
-this directory run
+Start with [WHAT_TO_READ.md](WHAT_TO_READ.md). `CLAIM_MAP.tsv` has one line on the scope of each statement, and [AUDIT_NOTES.md](AUDIT_NOTES.md) has further notes.
 
-```sh
-bash scripts/check.sh
+## How to check it
+
+Install Lean 4 with `elan` and run, in this folder:
+
+```bash
+./scripts/check.sh
+lake comparator --config comparator.json
 ```
 
-Lake uses the toolchain and dependencies pinned in this directory. The command checks the statement
-hashes, builds the project and checks the axioms of each declaration in
-[the map](CLAIM_MAP.tsv) against [AUDIT.md](AUDIT.md). A successful run ends with
+The script scans the sources, builds the library, the challenge and the solution, and compares the axiom reports of the declarations in `CLAIM_MAP.tsv` with `AUDIT.md`. The comparator checks that the library proves exactly the statements of the challenge.
 
-```text
-PASS Build, source scan and mapped declaration audit.
-```
-
-Copyright (C) Dave Goel 2026–now. Licensed under the Apache License 2.0. See [LICENSE](LICENSE).
+Copyright (C) Dave Goel 2026–now. Licensed under the Apache License 2.0; see `../LICENSE`.

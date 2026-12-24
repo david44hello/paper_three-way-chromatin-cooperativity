@@ -1,13 +1,13 @@
 -- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 module
 
-public import ChromatinGCI.Defs.Polymer
+public import ChromatinGCI.Defs.Basic
 
 /-! # Theorem 5(3a): Löwner monotonicity of pair variances
 
-Weakening springs (`K' = K - ∑ κ_t w_t w_tᵀ`, `κ ≥ 0`) cannot decrease any pair variance
-`σ²_uv = (e_u - e_v)ᵀ Σ (e_u - e_v)`. The proof avoids matrix inversion: with
-`x = e_u - e_v`, `a = S x`, `b = S' x` one has `K a = K' b = x`, and
+Weakening springs (`K' = K - ∑ κ_t w_t w_tᵀ`, `κ ≥ 0`) cannot decrease the quadratic form of the
+covariance at any `x ⊥ 𝟏`, in particular no pair variance `σ²_uv = (e_u - e_v)ᵀ Σ (e_u - e_v)`. The
+proof avoids matrix inversion: with `a = S x`, `b = S' x` one has `K a = K' b = x`, and
 `xᵀ b - xᵀ a = (b - a)ᵀ K' (b - a) + aᵀ (K - K') a ≥ 0`.
 -/
 
@@ -43,7 +43,7 @@ theorem centering_mulVec_perp {N : ℕ} (x : Fin N → ℝ) (hx : ∑ i, x i = 0
     rw [← Finset.mul_sum, hx, mul_zero]
   rw [h, sub_zero]
 
-/-- **Theorem 5(3a), pair variances.** -/
+/-- **Theorem 5(3a), covariances and pair variances.** -/
 public theorem thm5_3a_pairVar_proof {N d : ℕ} (hd : 1 ≤ d) (K K' S S' : Matrix (Fin N) (Fin N) ℝ)
     (hK : K.PosSemidef) (hKker : ∀ v, K.mulVec v = 0 ↔ ∃ c : ℝ, v = fun _ => c)
     {M : ℕ} (κ : Fin M → ℝ) (hκ : ∀ t, 0 ≤ κ t) (ends : Fin M → Fin N × Fin N)
@@ -54,8 +54,8 @@ public theorem thm5_3a_pairVar_proof {N d : ℕ} (hd : 1 ≤ d) (K K' S S' : Mat
     (hK'pos : ∀ v : Fin N → ℝ, ∑ i, v i = 0 → v ≠ 0 → 0 < v ⬝ᵥ K'.mulVec v)
     (hS : S.IsSymm ∧ S.mulVec (fun _ => 1) = 0 ∧ K * S = centering N)
     (hS' : S'.IsSymm ∧ S'.mulVec (fun _ => 1) = 0 ∧ K' * S' = centering N) :
-    ∀ u v, pairVar S u v ≤ pairVar S' u v := by
-  intro u v
+    (∀ x : Fin N → ℝ, ∑ i, x i = 0 → x ⬝ᵥ S.mulVec x ≤ x ⬝ᵥ S'.mulVec x) ∧
+      ∀ u v, pairVar S u v ≤ pairVar S' u v := by
   obtain ⟨hSs, hS1, hKS⟩ := hS
   obtain ⟨hS's, hS'1, hKS'⟩ := hS'
   set D : Matrix (Fin N) (Fin N) ℝ := ∑ t, κ t • Matrix.vecMulVec
@@ -73,9 +73,11 @@ public theorem thm5_3a_pairVar_proof {N d : ℕ} (hd : 1 ≤ d) (K K' S S' : Mat
   have hK'T : K'ᵀ = K' := by
     have : K' = K - D := by rw [hKD]; abel
     rw [this, Matrix.transpose_sub, hKT, hDT]
-  set x : Fin N → ℝ := (Pi.single u 1 - Pi.single v 1 : Fin N → ℝ) with hx
-  have hx0 : ∑ i, x i = 0 := by
-    simp [hx, Finset.sum_sub_distrib]
+  suffices hquad : ∀ x : Fin N → ℝ, ∑ i, x i = 0 → x ⬝ᵥ S.mulVec x ≤ x ⬝ᵥ S'.mulVec x by
+    refine ⟨hquad, fun u v => ?_⟩
+    rw [pairVar_eq_quad S hSs, pairVar_eq_quad S' hS's]
+    exact hquad _ (by simp [Finset.sum_sub_distrib])
+  intro x hx0
   have hHx : (centering N).mulVec x = x := centering_mulVec_perp x hx0
   set a := S.mulVec x with ha
   set b := S'.mulVec x with hb
@@ -99,7 +101,6 @@ public theorem thm5_3a_pairVar_proof {N d : ℕ} (hd : 1 ≤ d) (K K' S S' : Mat
       b ⬝ᵥ K'.mulVec b - b ⬝ᵥ K'.mulVec a - (a ⬝ᵥ K'.mulVec b - a ⬝ᵥ K'.mulVec a) := by
     rw [Matrix.mulVec_sub, sub_dotProduct, dotProduct_sub, dotProduct_sub]
   rw [hbK'a, hKb, hK'a, dotProduct_sub a x (D.mulVec a)] at e1
-  rw [pairVar_eq_quad S hSs, pairVar_eq_quad S' hS's, ← hx, ← ha, ← hb]
   have c1 : b ⬝ᵥ x = x ⬝ᵥ b := dotProduct_comm _ _
   have c2 : a ⬝ᵥ x = x ⬝ᵥ a := dotProduct_comm _ _
   linarith

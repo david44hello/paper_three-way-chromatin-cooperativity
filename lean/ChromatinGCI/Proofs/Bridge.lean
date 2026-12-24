@@ -116,14 +116,6 @@ public theorem isoGaussian_quad_nonneg (hd : 1 ≤ d) (hμ : IsIsoGaussian μ S)
   rw [← h]
   exact integral_nonneg fun r => mul_self_nonneg _
 
-/-- `S` is positive semidefinite when `d ≥ 1`. -/
-public theorem isoGaussian_posSemidef (hd : 1 ≤ d) (hμ : IsIsoGaussian μ S) :
-    S.PosSemidef := by
-  refine PosSemidef.of_dotProduct_mulVec_nonneg ?_ fun x => ?_
-  · refine IsHermitian.ext fun i j => ?_
-    simp [isoGaussian_symm hd hμ j i]
-  · simpa using isoGaussian_quad_nonneg hd hμ x
-
 /-- `(e_i - e_j)ᵀ S (e_i - e_j)`. -/
 public theorem quad_single_sub (S : Matrix (Fin N) (Fin N) ℝ) (i j : Fin N) :
     (Pi.single i 1 - Pi.single j 1 : Fin N → ℝ) ⬝ᵥ S *ᵥ (Pi.single i 1 - Pi.single j 1) =

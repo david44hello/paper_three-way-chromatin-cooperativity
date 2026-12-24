@@ -54,12 +54,23 @@ public theorem pair_event_bound {m : ℕ} {C : X → Fin m → ℝ}
     (hf : klDiv μ ν ≠ ⊤) {Jstar : Fin m → ℝ}
     (hmatch : meanVec μ C = meanVec (pairFamily ν C Jstar) C) :
     (⨅ J, klDiv μ (pairFamily ν C J)) = klDiv μ (pairFamily ν C Jstar) ∧
+    klDiv μ (pairFamily ν C Jstar) ≠ ⊤ ∧
     ∀ W : Set X, MeasurableSet W →
+      ((pairFamily ν C Jstar).real W = 0 → μ.real W = 0) ∧
+      ((pairFamily ν C Jstar).real W = 1 → μ.real W = 1) ∧
       binKL (μ.real W) ((pairFamily ν C Jstar).real W) ≤
         (klDiv μ (pairFamily ν C Jstar)).toReal := by
   have := pair_probability hC hb ν Jstar
-  refine ⟨le_antisymm (iInf_le _ Jstar) (le_iInf fun J => ?_),
-    binary_bound (entropy_finite_pair hC hb hf Jstar)⟩
+  have hfin := entropy_finite_pair hC hb hf Jstar
+  have hac := (klDiv_ne_top_iff.1 hfin).1
+  have hzero : ∀ W : Set X, (pairFamily ν C Jstar).real W = 0 → μ.real W = 0 := fun W h =>
+    (measureReal_eq_zero_iff).2 (hac ((measureReal_eq_zero_iff).1 h))
+  refine ⟨le_antisymm (iInf_le _ Jstar) (le_iInf fun J => ?_), hfin, fun W hW =>
+    ⟨hzero W, fun h => ?_, binary_bound hfin W hW⟩⟩
+  swap
+  · have h1 := hzero Wᶜ (by rw [probReal_compl_eq_one_sub hW, h, sub_self])
+    rw [probReal_compl_eq_one_sub hW] at h1
+    linarith
   rw [pair_pythagoras hC hb hf hmatch J]
   exact le_add_right le_rfl
 

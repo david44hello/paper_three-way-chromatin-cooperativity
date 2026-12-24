@@ -1,7 +1,7 @@
 -- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 module
 
-public import ChromatinGCI.Defs.Polymer
+public import ChromatinGCI.Defs.Basic
 public import Mathlib.Analysis.Convex.Function
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 public import Mathlib.Topology.Semicontinuity.Basic
@@ -94,16 +94,6 @@ public theorem centering_mulVec_one (N : ℕ) : (centering N).mulVec (fun _ => 1
   field_simp
   ring
 
-/-- `H x = x` for `x ⊥ 𝟏`. -/
-public theorem centering_mulVec_of_sum_zero {N : ℕ} (x : Fin N → ℝ) (hx : ∑ i, x i = 0) :
-    (centering N).mulVec x = x := by
-  rw [centering, Matrix.sub_mulVec, Matrix.one_mulVec]
-  have h : (Matrix.of fun _ _ => (1 : ℝ) / N : Matrix (Fin N) (Fin N) ℝ).mulVec x = 0 := by
-    funext i
-    simp only [Matrix.mulVec, dotProduct, Matrix.of_apply, Pi.zero_apply]
-    rw [← Finset.mul_sum, hx, mul_zero]
-  rw [h, sub_zero]
-
 /-- **Theorem 3(3).** `G(P) 𝟏 = 0`. -/
 public theorem thm3_3_kernel_proof {N : ℕ} (D : Matrix (Fin N) (Fin N) ℝ) :
     (doubleCenter D).mulVec (fun _ => 1) = 0 := by
@@ -153,7 +143,7 @@ theorem quad_nonneg_of_perp {N : ℕ} (G : Matrix (Fin N) (Fin N) ℝ)
     positivity
 
 /-- **Theorem 3(1), the `𝟏^⊥` form.** -/
-public theorem thm3_1_perp_iff_proof {N : ℕ} (G : Matrix (Fin N) (Fin N) ℝ) (hG : G.IsSymm)
+public theorem thm3_1_perp_iff_proof {N : ℕ} (_hN : 2 ≤ N) (G : Matrix (Fin N) (Fin N) ℝ) (hG : G.IsSymm)
     (h1 : G.mulVec (fun _ => 1) = 0) :
     G.PosSemidef ↔ 0 ≤ lamMinPerp G := by
   constructor
@@ -179,7 +169,7 @@ public theorem thm3_1_perp_iff_proof {N : ℕ} (G : Matrix (Fin N) (Fin N) ℝ) 
 /-! ## Theorem 3(3): concavity and Jensen -/
 
 /-- **Theorem 3(3).** `A ↦ λ_min^⊥(A)` is concave. -/
-public theorem thm3_3_concave_proof {N : ℕ} :
+public theorem thm3_3_concave_proof {N : ℕ} (_hN : 2 ≤ N) :
     ConcaveOn ℝ (univ : Set (Matrix (Fin N) (Fin N) ℝ)) lamMinPerp := by
   refine ⟨convex_univ, fun A _ B _ a b ha hb _ => ?_⟩
   rcases isEmpty_or_nonempty (PerpUnit N) with hE | hE
@@ -209,13 +199,26 @@ theorem lamMinFun_measurable (N : ℕ) : Measurable (lamMinFun N) := by
     exact upperSemicontinuous_ciInf (fun A => bddBelow_quad (Matrix.of A)) hcont
   exact husc.measurable
 
+/-- For `N ≥ 2` there are unit vectors orthogonal to `𝟏`. -/
+theorem perpUnit_nonempty {N : ℕ} (hN : 2 ≤ N) : Nonempty (PerpUnit N) := by
+  obtain ⟨n, rfl⟩ := Nat.exists_eq_add_of_le hN
+  have h2 : (1 / √2 : ℝ) ^ 2 = 1 / 2 := by
+    rw [div_pow, one_pow, Real.sq_sqrt two_pos.le]
+  refine ⟨⟨Fin.append ![1 / √2, -(1 / √2)] fun _ => 0, ?_, ?_⟩⟩
+  · rw [Fin.sum_univ_add]
+    simp [Fin.append_left, Fin.append_right]
+  · rw [Fin.sum_univ_add]
+    simp only [Fin.append_left, Fin.append_right, Fin.sum_univ_two, Matrix.cons_val_zero,
+      Matrix.cons_val_one, neg_sq, h2]
+    norm_num
+
 /-- **Theorem 3(3).** Jensen: `𝔼[λ_min^⊥(Ĝ)] ≤ λ_min^⊥(𝔼[Ĝ])`. -/
-public theorem thm3_3_jensen_proof {N : ℕ} {Ω : Type*} [MeasurableSpace Ω] (Pr : Measure Ω)
+public theorem thm3_3_jensen_proof {N : ℕ} (hN : 2 ≤ N) {Ω : Type*} [MeasurableSpace Ω] (Pr : Measure Ω)
     [IsProbabilityMeasure Pr] (G : Ω → Matrix (Fin N) (Fin N) ℝ)
     (hG : ∀ i j, Integrable (fun ω => G ω i j) Pr) :
-    ∫ ω, lamMinPerp (G ω) ∂Pr ≤ lamMinPerp (Matrix.of fun i j => ∫ ω, G ω i j ∂Pr) := by
-  rcases isEmpty_or_nonempty (PerpUnit N) with hE | hE
-  · simp [lamMinPerp_of_isEmpty]
+    Integrable (fun ω => lamMinPerp (G ω)) Pr ∧
+      ∫ ω, lamMinPerp (G ω) ∂Pr ≤ lamMinPerp (Matrix.of fun i j => ∫ ω, G ω i j ∂Pr) := by
+  haveI hE : Nonempty (PerpUnit N) := perpUnit_nonempty hN
   have hmeasG : AEMeasurable (fun ω => (fun i j => G ω i j : Fin N → Fin N → ℝ)) Pr :=
     aemeasurable_pi_iff.2 fun i => aemeasurable_pi_iff.2 fun j => (hG i j).aemeasurable
   have hsm : AEStronglyMeasurable (fun ω => lamMinPerp (G ω)) Pr :=
@@ -226,7 +229,7 @@ public theorem thm3_3_jensen_proof {N : ℕ} {Ω : Type*} [MeasurableSpace Ω] (
     hbound.mono' hsm (Filter.Eventually.of_forall fun ω => by
       rw [Real.norm_eq_abs]
       exact abs_lamMinPerp_le (G ω))
-  refine le_ciInf fun u => ?_
+  refine ⟨hint, le_ciInf fun u => ?_⟩
   have hquad : ∀ ω, u.1 ⬝ᵥ (G ω).mulVec u.1 = ∑ i, ∑ j, u.1 i * u.1 j * G ω i j :=
     fun ω => quad_eq_sum _ _
   have hqint : Integrable (fun ω => u.1 ⬝ᵥ (G ω).mulVec u.1) Pr := by

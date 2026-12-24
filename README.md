@@ -1,41 +1,34 @@
 # Cohesin Depletion Flips Three-Way Chromatin Cooperativity from Negative to Positive
 
 **Author:** Dave Goel ([ORCID 0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
-**Release:** `v1` (December 17, 2026)
+**Version:** `v2` (2026-12-24)  
+**Permanent record:** https://mathpreprints.org/OGMXR.AEDSG  
+**Preprint (Zenodo, v2):** https://doi.org/10.5281/zenodo.25454808  
+**All versions (Zenodo):** https://doi.org/10.5281/zenodo.25325213
 
-This repository contains the frozen manuscript (`v1`), public LaTeX source with figures, and Lean 4 formalization companion (`lean/` and `comparator/`) for *Cohesin Depletion Flips Three-Way Chromatin Cooperativity from Negative to Positive*.
+## Abstract
 
-## Summary
+Static pairwise Hi-C maps alone cannot tell active loop extrusion apart from equilibrium folding: any pairwise contact matrix P inside the relative interior of the realizable set of a confined polymer law μ₀ on Ωᴺ ⊂ (ℝᵈ)ᴺ is reproduced by a unique equilibrium pairwise Boltzmann model p_{J*} ≪ μ₀. Three-way contacts are more constraining. For any centered Gaussian polymer, Royen's Gaussian correlation inequality forces Q_{j;ik} = P_{j;ik}/(P_{ij}P_{jk}) ≥ 1, even with spatial anisotropy, repulsive springs, or compaction scale mixtures. For jointly isotropic Gaussian polymers, Schoenberg's theorem characterizes pairwise realizability, and Löwner anti-monotonicity rules out contact gains when attractive springs are removed at fixed cutoff. In the human single-cell tracing data of Bintu et al. and Su et al., wild-type chromosomes break Q_{j;ik} ≥ 1 hundreds to thousands of times. Six hours of RAD21 depletion cut unfiltered violations nearly fifty-fold (397 → 8 BH, 189 → 7 BY), flip median log(Q/Q^Gauss) from −0.0700 to +0.0594, and boost distal contacts by up to 137%.
 
-Static pairwise Hi-C maps alone cannot distinguish active loop extrusion from equilibrium folding: any pairwise contact matrix `P` inside the relative interior of the realizable set of a confined polymer law `μ_0` on `Ω^N ⊂ (ℝ^d)^N` is reproduced by a unique equilibrium pairwise Boltzmann model `p_{J^*} ≪ μ_0`. Three-way contacts are far more constraining. For any centered Gaussian polymer, Royen's Gaussian correlation inequality forces `Q_{j;ik} = P_{j;ik}/(P_{ij} P_{jk}) ≥ 1`, even with spatial anisotropy, repulsive springs, or compaction scale mixtures. For jointly isotropic Gaussian polymers, Schoenberg's theorem characterizes pairwise realizability, and Löwner anti-monotonicity rules out contact gains when attractive springs are removed at fixed cutoff. In the human single-cell tracing data of Bintu et al. and Su et al., wild-type chromosomes violate `Q_{j;ik} ≥ 1` hundreds to thousands of times, whereas six hours of RAD21 depletion cuts unfiltered violations nearly fifty-fold (`397 → 8` BH, `189 → 7` BY), flips median `log(Q/Q^Gauss)` from `−0.0700` to `+0.0594`, and boosts distal contacts by up to `137%`.
+## Lean 4 Verification
 
-## Repository Contents
+Lean 4 source: https://github.com/david44hello/paper_three-way-chromatin-cooperativity/tree/main/lean . Theorems 1–6, the remark after Theorem 1 and the selection example of Section 6.1 are proved from Mathlib using only Lean's three standard axioms, with no step of this paper and no result of the literature assumed. Royen's Gaussian correlation inequality, the Benjamini–Yekutieli theorem and the kissing number of R^3 (at most 12, with files adapted from the formalization by M. Wrzos) are proved as well. Theorem 5(3a) is stated in Lean for the covariances with Σ1 = Σ′1 = 0; pair contacts do not depend on this choice. The results are stated as 66 theorems and checked with lake comparator using nanoda 0.4.32. Not formalized: the remarks that particular network models of chromatin are Gaussian polymers of this kind, the remark on ergodic dynamics after Theorem 1, the variant of Theorem 3(3) in which frequencies are dropped and its sentence on where resampling is centered, the remarks on assays in Theorem 4, and all numerical checks, data and simulations.
 
-| Path | Description |
-| --- | --- |
-| `paper/three_way_chromatin_cooperativity_v1.pdf` | Frozen `v1` manuscript PDF (20 pages) |
-| `paper/three_way_chromatin_cooperativity.tex` | Public LaTeX source for `v1` |
-| `paper/figures/` | Three vector figure PDFs |
-| `lean/` | Pure-Mathlib Lean 4 (`v4.35.0`) formalization (`43` mapped declarations across `42` `.lean` files, `0` custom axioms, including Royen's Gaussian correlation inequality proved unconditionally) |
-| `comparator/` | Sandboxed `lake comparator` challenge file (`Challenge.lean`), configuration (`comparator.json`), and verification guide (`nanoda 0.4.32`) |
-| `SHA256SUMS` | SHA-256 checksums for the manuscript, source, figures, repository metadata, and frozen statement digest |
+Theorem numbers as in version 2 of the paper.
 
-## Lean 4 Verification Scope
+Blog and proof news: https://mathpreprints.org/u/davegoel/lean/repo/paper_three-way-chromatin-cooperativity/
 
-- **Scope (`43` mapped declarations: `39` proved directly — including Royen's Gaussian correlation inequality — and `4` proved given the 3D kissing number `12` in Theorem 5(1), `0` custom axioms; closed-form integrals of Theorem 2(3), asymptotic/minimax rates of Theorems 3(3) and 6, and empirical data analyses remain in paper):** We verify in Lean 4 (`v4.35.0`, Mathlib `v4.35.0`), checked with `lake comparator` using `nanoda 0.4.32`, Theorems 1, 4, and 5 (the regular-degree factor of Theorem 4(2) conditionally on the conformation, and Theorem 5(1) using the kissing number `12` of `ℝ³` as an explicit hypothesis), Royen's Gaussian correlation inequality and parts (1), (2), and (4) of Theorem 2, the scalar blocks, correlation range, and singular wedge boundary of Theorem 2(3), the realizability criterion and `ψ_d`-triangle inequality of Theorem 3 with the concavity and Jensen steps of Theorem 3(3), the odds-ratio equivalence of Theorem 6(1), and the finite algebra of the lower bound in Theorem 6(2). The closed-form integrals of Theorem 2(3), the asymptotic and minimax rate statements of Theorems 3(3) and 6, and the empirical data analyses remain outside the formalization. See [`lean/README.md`](lean/README.md), [`lean/CLAIM_MAP.tsv`](lean/CLAIM_MAP.tsv), [`lean/WHAT_TO_READ.md`](lean/WHAT_TO_READ.md), and [`comparator/README.md`](comparator/README.md) for verification instructions and theorem-by-theorem mappings.
+## Contents
 
-## How to Verify
+- `paper/three_way_chromatin_cooperativity_v2.pdf`: the paper (v2, 20 pages).
+- `paper/three_way_chromatin_cooperativity_v2.tex`: its LaTeX source.
+- `paper/figures/fig1_cohesin_switch.pdf, paper/figures/fig2_atlas_and_md.pdf, paper/figures/fig3_loewner_perturbation.pdf`: the figures.
+- `lean/`: the Lean 4 formalization.
+- `SHA256SUMS`: checksums of the files.
 
-From the repository root:
-
-```bash
-sha256sum -c lean/FROZEN_STATEMENTS_SHA256SUMS
-(cd lean && bash scripts/check.sh)
-```
-
-For the sandboxed comparator check, see [`comparator/README.md`](comparator/README.md).
+Earlier versions remain available at their tags.
 
 ## License
 
-- Manuscript and figures (`paper/`): Copyright (C) Dave Goel 2026–now. All rights reserved.
-- Lean 4 formalization companion, comparator configuration, and repository documentation (`lean/`, `comparator/`, and root documentation): Copyright (C) Dave Goel 2026–now. Licensed under the Apache License, Version 2.0; see [`LICENSE`](LICENSE) and [`LICENSE-APACHE`](LICENSE-APACHE).
+- The paper (`paper/`): Copyright (C) Dave Goel 2026–now. All rights reserved.
+- The Lean 4 files and the documentation of this repository: Copyright (C) Dave Goel 2026–now, and for the files of other public libraries in `lean/` their authors, see `NOTICE`. Apache License, Version 2.0.

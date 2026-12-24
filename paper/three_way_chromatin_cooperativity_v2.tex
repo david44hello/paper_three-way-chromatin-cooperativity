@@ -10,6 +10,9 @@
 \usepackage{enumitem}
 \usepackage{needspace}
 \usepackage{xurl}
+\usepackage{xcolor,eso-pic,enumitem}
+\definecolor{slatenavy}{HTML}{4A607A}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{11mm}){\color{slatenavy}\rule{1.3mm}{1.3mm}}\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{\dimexpr\paperheight-12.3mm\relax}){\color{slatenavy}\rule{1.3mm}{1.3mm}}}}
 \usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue]{hyperref}
 \hypersetup{
   pdftitle={Cohesin Depletion Flips Three-Way Chromatin Cooperativity from Negative to Positive},
@@ -89,14 +92,20 @@
 
 \begin{center}
 \vspace{-1.2\baselineskip}
-\footnotesize First version: December 17, 2026. This version: December 17, 2026.
+\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25325214}{December 17, 2026}\footnotemark[1] \textperiodcentered{} \href{https://mathpreprints.org/OGMXR.AEDSG}{mathpreprints.org/OGMXR.AEDSG}
 \end{center}
 \vspace{0.5\baselineskip}
 
 \begin{abstract}
-Static pairwise Hi-C maps alone cannot tell active loop extrusion apart from equilibrium folding: any pairwise contact matrix $P$ inside the relative interior of the realizable set of a confined polymer law $\mu_0$ on $\Omega^N \subset (\bR^d)^N$ is reproduced by a unique equilibrium pairwise Boltzmann model $p_{J^*} \ll \mu_0$. Three-way contacts are more constraining. For any centered Gaussian polymer, Royen's Gaussian correlation inequality forces $\cQ_{j;ik} = P_{j;ik}/(P_{ij}P_{jk}) \ge 1$, even with spatial anisotropy, repulsive springs, or compaction scale mixtures. For jointly isotropic Gaussian polymers, Schoenberg's theorem characterizes pairwise realizability, and L\"owner anti-monotonicity rules out contact gains when attractive springs are removed at fixed cutoff. In the human single-cell tracing data of Bintu et al.\ and Su et al., wild-type chromosomes break $\cQ_{j;ik} \ge 1$ hundreds to thousands of times. Six hours of RAD21 depletion cut unfiltered violations nearly fifty-fold ($397 \to 8$ BH, $189 \to 7$ BY), flip median $\log(\cQ/\cQ^{\mathrm{Gauss}})$ from $-0.0700$ to $+0.0594$, and boost distal contacts by up to $137\%$. Selected theoretical results of this paper are formalized in Lean.\footnotemark
+Static pairwise Hi-C maps alone cannot tell active loop extrusion apart from equilibrium folding: any pairwise contact matrix $P$ inside the relative interior of the realizable set of a confined polymer law $\mu_0$ on $\Omega^N \subset (\bR^d)^N$ is reproduced by a unique equilibrium pairwise Boltzmann model $p_{J^*} \ll \mu_0$. Three-way contacts are more constraining. For any centered Gaussian polymer, Royen's Gaussian correlation inequality forces $\cQ_{j;ik} = P_{j;ik}/(P_{ij}P_{jk}) \ge 1$, even with spatial anisotropy, repulsive springs, or compaction scale mixtures. For jointly isotropic Gaussian polymers, Schoenberg's theorem characterizes pairwise realizability, and L\"owner anti-monotonicity rules out contact gains when attractive springs are removed at fixed cutoff. In the human single-cell tracing data of Bintu et al.\ and Su et al., wild-type chromosomes break $\cQ_{j;ik} \ge 1$ hundreds to thousands of times. Six hours of RAD21 depletion cut unfiltered violations nearly fifty-fold ($397 \to 8$ BH, $189 \to 7$ BY), flip median $\log(\cQ/\cQ^{\mathrm{Gauss}})$ from $-0.0700$ to $+0.0594$, and boost distal contacts by up to $137\%$.\footnotemark[2]
 \end{abstract}
-\footnotetext{Theorems 1, 4 and 5 (the regular-degree factor of Theorem 4(2) conditionally on the conformation), parts (1), (2) and (4) of Theorem 2, the scalar blocks, correlation range and singular wedge boundary of Theorem 2(3), the realizability criterion and $\psi_d$-triangle inequality of Theorem 3 with the concavity and Jensen steps of 3(3), the odds-ratio equivalence of Theorem 6(1) and the finite algebra of the lower bound in Theorem 6(2) are proved in Lean 4 and checked with lake comparator using nanoda 0.4.32. They follow from Lean's standard axioms, and Theorem 5(1) also uses the kissing number of three-dimensional space as an explicit hypothesis; Royen's Gaussian correlation inequality used for Theorem 2 is proved as well. The integral formulas of Theorem 2(3), the asymptotic and minimax rate statements of Theorems 3(3) and 6, and the data analyses are not formalized. Lean source: \url{https://github.com/david44hello/paper_three-way-chromatin-cooperativity/tree/v1/lean}}
+\footnotetext[1]{Public chronology (UTC; \href{https://mathpreprints.org/OGMXR.AEDSG}{mathpreprints.org/OGMXR.AEDSG} and \href{https://github.com/david44hello/paper_three-way-chromatin-cooperativity/tree/main/timestamps}{timestamp proofs}):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]
+\raggedright
+\item \textbf{2026-12-17, 22:00 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25325214}{doi:10.5281/zenodo.25325214} (latest \href{https://doi.org/10.5281/zenodo.25325213}{25325213}) \textperiodcentered{} \href{https://github.com/david44hello/paper_three-way-chromatin-cooperativity/tree/v1}{GitHub v1}
+\item \textbf{2026-12-24, 06:06 UTC} --- v2: \href{https://doi.org/10.5281/zenodo.25454808}{doi:10.5281/zenodo.25454808} \textperiodcentered{} \href{https://github.com/david44hello/paper_three-way-chromatin-cooperativity/tree/v2}{GitHub v2}
+\end{itemize}}
+\footnotetext[2]{\raggedright \mathchardef\UrlBigBreakPenalty=10000 \renewcommand{\UrlFont}{\ttfamily\scriptsize}Lean~4 source: \url{https://github.com/david44hello/paper_three-way-chromatin-cooperativity/tree/main/lean}}
 
 \section{Introduction}\label{sec:intro}
 
@@ -206,7 +215,7 @@ The springs may be attractive ($k_{ij} > 0$) or repulsive ($k_{ij} < 0$), as lon
   \]
   In particular, every triplet satisfies $\cQ_{j;ik} \ge 1$ and $P_{ijk} \ge P_{ij} P_{jk} P_{ik}$.
   \item Now suppose $\bfx = \xi \cdot \mathbf{Z}$, where $\mathbf{Z} \sim \mathcal{N}(\bfzero, \Sigma_{\mathrm{diff}})$ is centered Gaussian and $\xi > 0$ is an independent positive random scale factor, representing cell-to-cell compaction or nuclear-volume heterogeneity~\cite{ENT18}. Then $\bP(\bigcap_{e \in S} E_e) \ge \prod_{e \in S} \bP(E_e)$ and $\cQ_{j;ik} \ge 1$ continue to hold for all triplets.
-  \item Consider a jointly isotropic $d$-dimensional centered Gaussian polymer $\bfr \sim \mathcal{N}(\bfzero, \Sigma \otimes I_d)$ with common cutoff $R_c > 0$. Joint $O(d)$-rotational invariance forces scalar cross-covariance blocks $\Cov(\bfr_i - \bfr_j, \bfr_k - \bfr_j) = \rho\sigma_{ij}\sigma_{jk} I_d$, as in HIPPS, DIMES, HLM, and Rouse networks. By contrast, requiring only scalar pair-difference covariances allows non-scalar skew-symmetric cross-blocks that change the joint wedge probability. Any realizable pairwise triplet $(P_{ij}, P_{jk}, P_{ik}) \in (0,1)^3$ uniquely fixes $a := \sqrt{F_{\chi_d^2}^{-1}(P_{ij})}$, $b := \sqrt{F_{\chi_d^2}^{-1}(P_{jk})}$, $c := \sqrt{F_{\chi_d^2}^{-1}(P_{ik})}$, and the vertex-$j$ Law-of-Cosines correlation $\rho := (a^{-2} + b^{-2} - c^{-2}) / (2 a^{-1} b^{-1}) \in [-1, 1]$:
+  \item Consider a jointly isotropic $d$-dimensional centered Gaussian polymer $\bfr \sim \mathcal{N}(\bfzero, \Sigma \otimes I_d)$ with common cutoff $R_c > 0$. Joint $O(d)$-rotational invariance forces scalar cross-covariance blocks $\Cov(\bfr_i - \bfr_j, \bfr_k - \bfr_j) = \rho\sigma_{ij}\sigma_{jk} I_d$, as in HIPPS, DIMES, HLM, and Rouse networks. By contrast, for $d \ge 2$, requiring only scalar pair-difference covariances allows non-scalar skew-symmetric cross-blocks that can change the joint wedge probability. Any realizable pairwise triplet $(P_{ij}, P_{jk}, P_{ik}) \in (0,1)^3$ uniquely fixes $a := \sqrt{F_{\chi_d^2}^{-1}(P_{ij})}$, $b := \sqrt{F_{\chi_d^2}^{-1}(P_{jk})}$, $c := \sqrt{F_{\chi_d^2}^{-1}(P_{ik})}$, and the vertex-$j$ Law-of-Cosines correlation $\rho := (a^{-2} + b^{-2} - c^{-2}) / (2 a^{-1} b^{-1}) \in [-1, 1]$:
   \begin{itemize}
     \item When $|\rho| < 1$,
     \[
@@ -280,7 +289,7 @@ Let $P = (P_{ij})$ be a symmetric matrix with $P_{ii} = 1$ and $P_{ij} \in (0,1)
 \begin{enumerate}
   \item A centered isotropic $d$-dimensional Gaussian polymer $\mathcal{N}(\bfzero, \Sigma \otimes I_d)$ ($\Sigma \succeq 0$) with cutoff $R_c > 0$ reproduces $P_{ij}$ for every pair if and only if $G(P) \succeq 0$, or equivalently $\lambda_{\min}^\perp(G(P)) := \lambda_{\min}(G(P)|_{\bfone^\perp}) \ge 0$. Any covariance rank up to $N-1$ is permitted, unlike deterministic 3D point-cloud MDS where rank cannot exceed $3$.
   \item Every isotropic $d$-dimensional Gaussian polymer obeys the $\psi_d$-triangle inequality $\psi_d(P_{ik}) \le \psi_d(P_{ij}) + \psi_d(P_{jk})$ for every triplet, equivalently $P_{ik} \ge F_{\chi_d^2}([\psi_d(P_{ij}) + \psi_d(P_{jk})]^{-2})$. When $d = 3$ and $P_{ij} = P_{jk} = \frac{1}{2}$, this forces $P_{ik} \ge F_{\chi_3^2}(F_{\chi_3^2}^{-1}(0.5)/4) \approx 0.101623$, more than $1{,}016\times$ larger than a mutually exclusive $10^{-4}$ contact.
-  \item Since $G(P)\bfone = \bfzero$, spectral testing evaluates $\lambda_{\min}^\perp(G(\hat P))$ on $\bfone^\perp$ after dropping or clipping boundary entries $\hat P_{ij} \in \{0, 1\}$. Fix $N$ and $\epsilon_0 \in (0, \frac{1}{2})$, assume $P_{ij} \in (\epsilon_0, 1 - \epsilon_0)$ for every pair, and clip each $\hat P_{ij}$ to $[\epsilon_0, 1 - \epsilon_0]$, or to $[\delta_M, 1 - \delta_M]$ with $\delta_M \ge M^{-k}$ for a fixed $k$ (for example $\delta_M = 1/(2M)$). Then, from $M$ i.i.d.\ cells of a Gaussian polymer, $\hat G = G(\hat P)$ carries both $O(M^{-1})$ curvature bias from $F_{\chi_d^2}^{-1}$ and $O_p(M^{-1/2})$ sampling noise. Because $\lambda_{\min}^\perp(\cdot)$ is concave, $\bE[\lambda_{\min}^\perp(\hat G)] \le \lambda_{\min}^\perp(\bE[\hat G])$, and naive nonparametric resampling centers at $\hat G$ rather than on the PSD cone $G \succeq 0$. A negative plug-in eigenvalue $\lambda_{\min}^\perp(\hat G) < 0$ is therefore not on its own evidence against Gaussianity.
+  \item Since $G(P)\bfone = \bfzero$, spectral testing evaluates $\lambda_{\min}^\perp(G(\hat P))$ on $\bfone^\perp$ after dropping or clipping boundary entries $\hat P_{ij} \in \{0, 1\}$. Fix $N$ and $\epsilon_0 \in (0, \frac{1}{2})$, assume $P_{ij} \in (\epsilon_0, 1 - \epsilon_0)$ for every pair $i \neq j$, and clip each $\hat P_{ij}$ to $[\epsilon_0, 1 - \epsilon_0]$, or to $[\delta_M, 1 - \delta_M]$ with $M^{-k} \le \delta_M \le \epsilon_0$ for a fixed $k$ and all large $M$ (for example $\delta_M = 1/(2M)$). Then, from $M$ i.i.d.\ cells of a Gaussian polymer, $\hat G = G(\hat P)$ carries both $O(M^{-1})$ curvature bias from $F_{\chi_d^2}^{-1}$ and $O_p(M^{-1/2})$ sampling noise, with constants that depend on the law of the polymer. Because $\lambda_{\min}^\perp(\cdot)$ is concave, $\bE[\lambda_{\min}^\perp(\hat G)] \le \lambda_{\min}^\perp(\bE[\hat G])$, and naive nonparametric resampling centers at $\hat G$ rather than on the PSD cone $G \succeq 0$. A negative plug-in eigenvalue $\lambda_{\min}^\perp(\hat G) < 0$ is therefore not on its own evidence against Gaussianity.
 \end{enumerate}
 \end{theorem}
 
@@ -383,23 +392,23 @@ Testing both sides against $\bfe_u - \bfe_v \in \bfone^\perp$ yields $\sigma_{uv
 \section{Fixed-Family Inference, Minimax Complexity, and Numerical Verification}\label{sec:inference}
 
 \begin{theorem}[Pointwise influence-function inference, block bootstrap, and continuous-space minimax rates]\label{thm:minimax}
-Given $M$ i.i.d.\ chromosome-trace conformations in $(\bR^3)^N$ (restricting triplet $(i, j, k)$ to the $M_{ijk}$ traces in which all three loci are detected under MCAR):
+Given $M$ i.i.d.\ pairs of a chromosome-trace conformation in $(\bR^3)^N$ and its detection flags $(O_1, \dots, O_N)$, the flags independent of the conformation (MCAR), and restricting triplet $(i, j, k)$ to the $M_{ijk}$ traces in which all three loci are detected:
 \begin{enumerate}
   \item \emph{(Fixed-family pointwise asymptotics and whole-chromosome-trace block bootstrap)} For fixed $N$, fixed positive joint detection probability $\bP(O_i = O_j = O_k = 1) > 0$ (so $M_{ijk} \to \infty$ a.s.\ as $M \to \infty$), and fixed interior probabilities $P_{ij}, P_{jk}, P_{j;ik} > 0$, as $M \to \infty$,
   \[
     \sqrt{M_{ijk}}\big(\log\hat\cQ_{j;ik} - \log\cQ_{j;ik}\big) \xrightarrow{\ d\ } \mathcal{N}(0,\, \sigma_{j;ik}^2), \qquad \sigma_{j;ik}^2 := \Var\!\left(\frac{C_{ij}C_{jk}}{P_{j;ik}} - \frac{C_{ij}}{P_{ij}} - \frac{C_{jk}}{P_{jk}}\right),
   \]
-  and identically in linear form $\hat D_{j;ik} = \hat P_{j;ik} - \hat P_{ij}\hat P_{jk}$. Because $\cQ_{j;ik} \ge 1 \iff \OR(C_{ij}, C_{jk}) \ge 1$ and the noncentral hypergeometric law has monotone likelihood ratio in $\OR$, the one-sided hypergeometric Fisher's exact test on the $2 \times 2$ table $(C_{ij}, C_{jk})$ provides exact finite-sample $p$-values for $H_0 : \cQ_{j;ik} \ge 1$ under i.i.d.\ trace sampling. For fixed $N$, resampling whole chromosome traces with replacement is consistent for the joint asymptotic law of $(\log\hat\cQ, \log\hat\cQ - \log\cQ^{\mathrm{Gauss}}(\hat P))$ across all $T \le N\binom{N-1}{2}$ overlapping triplets at any fixed interior $\psi_d$-realizable $P$ with $|\rho| < 1$, and Benjamini--Yekutieli (BY) controls FDR on any pre-specified triplet family under arbitrary dependence across tests.
-  \item \emph{(Sharp minimax sample complexity on full continuous 3D conformations)} Fix marginal margin $p_0 \in (0, \frac{1}{4}]$ and separation $\Delta \in (0, \frac{1}{2}]$. Testing the composite null $\cH_0$ of all centered Gaussian polymers and radial scale mixtures ($\cQ \ge 1$) against alternatives $\cH_1(\Delta)$ having $P_{ij}, P_{jk} \in [p_0, 1 - p_0]$ and $\cQ_{j;ik} \le 1 - \Delta$ from $M$ i.i.d.\ full 3D coordinate observations requires minimax sample count
+  and likewise for the linear form $\hat D_{j;ik} = \hat P_{j;ik} - \hat P_{ij}\hat P_{jk}$, with variance $\Var(C_{ij}C_{jk} - P_{jk}C_{ij} - P_{ij}C_{jk})$. Because $\cQ_{j;ik} \ge 1 \iff \OR(C_{ij}, C_{jk}) \ge 1$ (if both off-diagonal cells have positive probability) and the noncentral hypergeometric law has monotone likelihood ratio in $\OR$, the one-sided hypergeometric Fisher's exact test on the $2 \times 2$ table $(C_{ij}, C_{jk})$ provides valid finite-sample $p$-values for $H_0 : \cQ_{j;ik} \ge 1$ under i.i.d.\ trace sampling. For fixed $N$, resampling whole chromosome traces with replacement, each together with its detection flags, is consistent for the joint asymptotic law of $(\log\hat\cQ, \log\hat\cQ - \log\cQ^{\mathrm{Gauss}}(\hat P))$ across all $T \le N\binom{N-1}{2}$ overlapping triplets at any fixed interior $\psi_d$-realizable $P$ with $|\rho| < 1$, and the Benjamini--Yekutieli (BY) procedure~\cite{BY01} controls FDR on any pre-specified triplet family under arbitrary dependence across tests.
+  \item \emph{(Sharp minimax sample complexity on full continuous 3D conformations)} Fix marginal margin $p_0 \in (0, \frac{1}{4}]$, separation $\Delta \in (0, \frac{1}{2}]$, and a bound $\gamma \in (0, 1)$ on the sum of the two error probabilities. Testing the composite null $\cH_0$ of all centered Gaussian polymers and radial scale mixtures ($\cQ \ge 1$) against alternatives $\cH_1(\Delta)$ having $P_{ij}, P_{jk} \in [p_0, 1 - p_0]$ and $\cQ_{j;ik} \le 1 - \Delta$ from $M$ i.i.d.\ full 3D coordinate observations requires minimax sample count
   \[
     M^*_{\mathrm{single}}(p_0, \Delta) = \Theta_{p_0}(\Delta^{-2}), \qquad M^*_{\mathrm{scan}}(p_0, K, \Delta) = \Theta_{p_0}\!\big((\log K)\,\Delta^{-2}\big)
   \]
-  for a single known triplet and for an unknown violating triplet among $K \ge 2$ locus-disjoint triplets, respectively.
+  for a single known triplet and for an unknown violating triplet among $K \ge 2$ locus-disjoint triplets (so $N \ge 3K$), respectively, with constants that also depend on $\gamma$.
 \end{enumerate}
 \end{theorem}
 
 \begin{proof}
-Part~(1) follows from the multivariate delta method applied to $g(x,y,z) = \log z - \log x - \log y$ and the functional delta method for the empirical bootstrap of i.i.d.\ whole-chromosome-trace vectors~\cite{VW96}. Since $F_{\chi_d^2}^{-1}$ and $P_{j;ik}^{\mathrm{Gauss}}$ are smooth on $|\rho| < 1$, the bootstrap map is Hadamard differentiable at every interior realizable point.
+Part~(1) follows from the multivariate delta method applied to $g(x,y,z) = \log z - \log x - \log y$, and to $z - xy$ for the linear form, and the functional delta method for the empirical bootstrap of i.i.d.\ whole-chromosome-trace vectors~\cite{VW96}. Since $F_{\chi_d^2}^{-1}$ and $P_{j;ik}^{\mathrm{Gauss}}$ are smooth on $|\rho| < 1$, the bootstrap map is Hadamard differentiable at every interior realizable point.
 
 For~(2), the upper bounds are routine: Hoeffding's inequality handles a single triplet, and a union bound over the $K$ triplets handles the scan. The matching lower bounds take more care, because the alternatives must be laws on continuous 3D coordinates and not merely on contact tables. Start from an isotropic centered 3D Gaussian null law $\bP_0 \in \cH_0$ with $\rho = 0$ and $P_{ij} = P_{jk} = p \in [p_0, \frac{1}{4}]$. Its four contact strata $\{(C_{ij}, C_{jk}) = (a,b)\}_{a,b\in\{0,1\}}$ have positive probabilities
 \[
@@ -435,7 +444,7 @@ If $M < \frac{(1-p)^2}{p^2}\log(1 + K/4)\,\Delta^{-2}$, the right-hand side is s
 \[
   \log\!\left(1 + \frac{K}{4}\right) \ge \frac{1}{2}\log K \qquad \text{for every integer } K \ge 2
 \]
-with equality at $K = 4$. Hence $M^*_{\mathrm{scan}} = \Omega_{p_0}((\log K)\Delta^{-2})$.
+with equality at $K = 4$. Hence $M^*_{\mathrm{scan}} = \Omega_{p_0}((\log K)\Delta^{-2})$. We wrote these bounds for $\gamma = \frac{3}{4}$, which covers every smaller $\gamma$. For any $\gamma \in (0,1)$ replace $\frac{1}{4}$ by $4(1-\gamma)^2$: fewer than $\frac{(1-p)^2}{p^2}\log\!\big(1 + 4K(1-\gamma)^2\big)\,\Delta^{-2}$ observations force an error sum above $\gamma$ (with $K = 1$ for a single triplet), and for $K \ge 2$ this logarithm is at least $\log K$ times a positive constant that depends only on $\gamma$.
 \end{proof}
 
 \subsection{Independent Dual-Codebase Numerical Verification of \texorpdfstring{Theorems~\ref{thm:blindness}--\ref{thm:minimax}}{Theorems 1--6}}
@@ -619,7 +628,7 @@ Sequence-to-contact models predict wild-type Hi-C or Micro-C maps, and the effec
 Public single-cell 3D human chromatin tracing data are available at \url{https://github.com/BogdanBintu/ChromatinImaging} for Bintu et al.~\cite{Bin18} and at \url{https://zenodo.org/records/3928890} for Su et al.~\cite{Su20}. The companion replay archive contains both independent theorem verification suites, both human-atlas pipelines, complete-case mask reconciliation outputs, the 3D soft-core Brownian-dynamics code, and summary data tables.
 
 \section*{Acknowledgments}
-This work was done overwhelmingly by AI models, under author's supervision and/or steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini.
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
 
 {\footnotesize
 \begin{thebibliography}{32}
@@ -630,6 +639,9 @@ This work was done overwhelmingly by AI models, under author's supervision and/o
 
 \bibitem{Bea23}
 R.~A.~Beagrie et al., \emph{Multiplex-GAM: genome-wide identification of chromatin contacts yields insights overlooked by Hi-C}, Nat.\ Methods \textbf{20} (2023), 1037--1047.
+
+\bibitem{BY01}
+Y.~Benjamini and D.~Yekutieli, \emph{The control of the false discovery rate in multiple testing under dependency}, Ann.\ Statist.\ \textbf{29} (2001), 1165--1188.
 
 \bibitem{Bin18}
 B.~Bintu et al., \emph{Super-resolution chromatin tracing reveals domains and cooperative interactions in single cells}, Science \textbf{362} (2018), eaau1783.

@@ -1,7 +1,7 @@
 -- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 module
 
-public import ChromatinGCI.Defs.Polymer
+public import ChromatinGCI.Defs.Basic
 public import ChromatinGCI.Proofs.ScaleMixture
 
 /-! # From the two-set Gaussian inequality to polymer contact probabilities -/

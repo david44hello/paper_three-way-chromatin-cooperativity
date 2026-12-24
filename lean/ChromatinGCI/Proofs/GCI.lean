@@ -1,7 +1,7 @@
 -- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 module
 
-public import ChromatinGCI.Defs.Contact
+public import ChromatinGCI.Defs.Basic
 import Mathlib.Tactic.NormNum
 
 /-! # Finite families of linear contact events -/
@@ -13,6 +13,11 @@ namespace ChromatinGCI
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable [MeasurableSpace E]
+
+/-- The two-set conclusion of the Gaussian correlation inequality, formulated
+as a property of a measure so its preservation can be proved independently. -/
+@[expose] public def Correlated (μ : Measure E) : Prop :=
+  ∀ A B : Set E, ContactBody A → ContactBody B → μ.real A * μ.real B ≤ μ.real (A ∩ B)
 
 omit [MeasurableSpace E] in
 public theorem ContactBody.zero {A : Set E} (h : ContactBody A) : 0 ∈ A := by

@@ -47,45 +47,6 @@ public theorem thm6_2_weights_proof (p Δ : ℝ) (hp : 0 < p) (hp4 : p ≤ 1 / 4
   · field_simp
     ring
 
-/-- `(1 + x)^M ≤ exp (M x)`. -/
-theorem one_add_pow_le_exp_mul (x : ℝ) (hx : 0 ≤ x) (M : ℕ) :
-    (1 + x) ^ M ≤ Real.exp (M * x) := by
-  rw [Real.exp_nat_mul]
-  exact pow_le_pow_left₀ (by linarith) (by linarith [Real.add_one_le_exp x]) M
-
-/-- **Theorem 6(2), single-triplet threshold.** -/
-public theorem thm6_2_single_threshold_proof (x : ℝ) (hx : 0 ≤ x) (M : ℕ)
-    (hM : M * x < Real.log (5 / 4)) :
-    (1 + x) ^ M - 1 < 1 / 4 ∧ (1 / 2) * Real.sqrt ((1 + x) ^ M - 1) < 1 / 4 := by
-  have hexp : Real.exp (M * x) < 5 / 4 := by
-    calc Real.exp (M * x) < Real.exp (Real.log (5 / 4)) := Real.exp_lt_exp.2 hM
-      _ = 5 / 4 := Real.exp_log (by norm_num)
-  have h1 : (1 + x) ^ M - 1 < 1 / 4 := by
-    linarith [one_add_pow_le_exp_mul x hx M]
-  refine ⟨h1, ?_⟩
-  have h2 : Real.sqrt ((1 + x) ^ M - 1) < 1 / 2 := by
-    rw [Real.sqrt_lt' (by norm_num)]
-    linarith
-  linarith
-
-/-- **Theorem 6(2), scan threshold.** -/
-public theorem thm6_2_scan_threshold_proof (x : ℝ) (hx : 0 ≤ x) (M K : ℕ) (hK : 2 ≤ K)
-    (hM : M * x < Real.log (1 + K / 4)) :
-    (1 / (K : ℝ)) * ((1 + x) ^ M - 1) ≤ (1 / (K : ℝ)) * (Real.exp (M * x) - 1) ∧
-      (1 / (K : ℝ)) * (Real.exp (M * x) - 1) < 1 / 4 := by
-  have hKpos : (0 : ℝ) < K := by
-    have : (2 : ℝ) ≤ K := by exact_mod_cast hK
-    linarith
-  refine ⟨?_, ?_⟩
-  · have := one_add_pow_le_exp_mul x hx M
-    have hK1 : (0 : ℝ) ≤ 1 / K := by positivity
-    exact mul_le_mul_of_nonneg_left (by linarith) hK1
-  · have hexp : Real.exp (M * x) < 1 + K / 4 := by
-      calc Real.exp (M * x) < Real.exp (Real.log (1 + K / 4)) := Real.exp_lt_exp.2 hM
-        _ = 1 + K / 4 := Real.exp_log (by positivity)
-    rw [one_div_mul_eq_div, div_lt_iff₀ hKpos]
-    linarith
-
 /-- **Theorem 6(2), logarithm comparison.** -/
 public theorem thm6_2_log_proof (K : ℕ) (hK : 2 ≤ K) :
     (1 / 2) * Real.log K ≤ Real.log (1 + K / 4) ∧
